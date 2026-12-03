@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Dropdown concepts demo</title>
+  </head>
+  <body>
+    <h1>Dropdown concepts</h1>
+
+    <label for="native-country">Native select</label>
+    <select id="native-country">
+      <option value="">Choose a country</option>
+      <option value="canada">Canada</option>
+      <option value="japan">Japan</option>
+    </select>
+
+    <button id="custom-select" type="button" aria-haspopup="listbox" aria-expanded="false">
+      Choose color
+    </button>
+    <ul id="custom-options" role="listbox" aria-label="Colors" hidden>
+      <li role="option" tabindex="0">Red</li>
+      <li role="option" tabindex="0">Green</li>
+      <li role="option" tabindex="0">Blue</li>
+    </ul>
+
+    <label for="searchable-select">Searchable dropdown</label>
+    <input id="searchable-select" role="combobox" aria-controls="search-options" aria-expanded="false" autocomplete="off">
+    <ul id="search-options" role="listbox" aria-label="Cities" hidden>
+      <li role="option" tabindex="0">Berlin</li>
+      <li role="option" tabindex="0">Bern</li>
+      <li role="option" tabindex="0">Tokyo</li>
+    </ul>
+
+    <button id="multi-select-toggle" type="button" aria-expanded="false">
+      Choose fruits
+    </button>
+    <fieldset id="multi-select-options" hidden>
+      <legend>Fruits</legend>
+      <label><input type="checkbox" value="Apple">Apple</label>
+      <label><input type="checkbox" value="Banana">Banana</label>
+      <label><input type="checkbox" value="Orange">Orange</label>
+    </fieldset>
+
+    <label for="dependent-country">Country</label>
+    <select id="dependent-country">
+      <option value="">Choose a country</option>
+      <option value="Japan">Japan</option>
+      <option value="Germany">Germany</option>
+    </select>
+    <label for="dependent-city">City</label>
+    <select id="dependent-city" disabled>
+      <option value="">Choose a city</option>
+    </select>
+
+    <button id="products-menu" type="button" aria-haspopup="menu" aria-expanded="false">
+      Products
+    </button>
+    <div id="products-options" role="menu" aria-label="Products" hidden>
+      <a href="#electronics" role="menuitem">Electronics</a>
+      <a href="#books" role="menuitem">Books</a>
+    </div>
+    <output id="selected-menu-option"></output>
+
+    <script>
+      const customButton = document.querySelector('#custom-select');
+      const customOptions = document.querySelector('#custom-options');
+      customButton.addEventListener('click', () => {
+        customOptions.hidden = !customOptions.hidden;
+        customButton.setAttribute('aria-expanded', String(!customOptions.hidden));
+      });
+      customOptions.addEventListener('click', (event) => {
+        const option = event.target.closest('[role="option"]');
+        if (!option) return;
+        customButton.textContent = option.textContent;
+        customOptions.hidden = true;
+        customButton.setAttribute('aria-expanded', 'false');
+      });
+
+      const searchableInput = document.querySelector('#searchable-select');
+      const searchOptions = document.querySelector('#search-options');
+      searchableInput.addEventListener('input', () => {
+        const query = searchableInput.value.toLowerCase();
+        searchOptions.hidden = query.length === 0;
+        for (const option of searchOptions.querySelectorAll('[role="option"]')) {
+          option.hidden = !option.textContent.toLowerCase().includes(query);
+        }
+        searchableInput.setAttribute('aria-expanded', String(!searchOptions.hidden));
+      });
+      searchOptions.addEventListener('click', (event) => {
+        const option = event.target.closest('[role="option"]');
+        if (!option) return;
+        searchableInput.value = option.textContent;
+        searchOptions.hidden = true;
+        searchableInput.setAttribute('aria-expanded', 'false');
+      });
+
+      const multiButton = document.querySelector('#multi-select-toggle');
+      const multiOptions = document.querySelector('#multi-select-options');
+      multiButton.addEventListener('click', () => {
+        multiOptions.hidden = !multiOptions.hidden;
+        multiButton.setAttribute('aria-expanded', String(!multiOptions.hidden));
+      });
+
+      const countrySelect = document.querySelector('#dependent-country');
+      const citySelect = document.querySelector('#dependent-city');
+      const citiesByCountry = {
+        Japan: ['Tokyo', 'Osaka'],
+        Germany: ['Berlin', 'Munich'],
+      };
+      countrySelect.addEventListener('change', () => {
+        citySelect.replaceChildren(new Option('Choose a city', ''));
+        for (const city of citiesByCountry[countrySelect.value] || []) {
+          citySelect.add(new Option(city, city));
+        }
+        citySelect.disabled = countrySelect.value === '';
+      });
+
+      const productsMenu = document.querySelector('#products-menu');
+      const productsOptions = document.querySelector('#products-options');
+      productsMenu.addEventListener('mouseenter', () => {
+        productsOptions.hidden = false;
+        productsMenu.setAttribute('aria-expanded', 'true');
+      });
+      productsMenu.addEventListener('click', () => {
+        productsOptions.hidden = !productsOptions.hidden;
+        productsMenu.setAttribute('aria-expanded', String(!productsOptions.hidden));
+      });
+      productsOptions.addEventListener('click', (event) => {
+        const option = event.target.closest('[role="menuitem"]');
+        if (!option) return;
+        document.querySelector('#selected-menu-option').textContent = option.textContent;
+        productsOptions.hidden = true;
+        productsMenu.setAttribute('aria-expanded', 'false');
+      });
+    </script>
+  </body>
+</html>
