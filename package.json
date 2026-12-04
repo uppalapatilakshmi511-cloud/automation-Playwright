@@ -2,21 +2,23 @@
 {
   "name": "playwright_automation",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "type": "commonjs",
   "scripts": {
     "test": "playwright test",
     "smoke": "playwright test --grep @smoke --project=chromium",
     "regression": "playwright test --grep @regression --project=chromium",
     "test:ui": "playwright test tests/ui --project=chromium",
     "test:api": "playwright test tests/api --project=chromium",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "allure:clean": "node -e \"require('fs').rmSync('allure/allure-results',{recursive:true,force:true})\"",
+    "allure:generate": "node utils/generate-allure-report.cjs",
+    "allure:open": "allure open"
   },
-  "keywords": [],
-  "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.15.0",
     "typescript": "^6.0.3"
   },
   "dependencies": {

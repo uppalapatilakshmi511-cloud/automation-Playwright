@@ -1,0 +1,6 @@
+Google Parent Window Opened
+Amazon Child Window Opened
+Amazon Page Verified
+Switched to Amazon Window
+Amazon Window Closed
+Switched Back to Google Window

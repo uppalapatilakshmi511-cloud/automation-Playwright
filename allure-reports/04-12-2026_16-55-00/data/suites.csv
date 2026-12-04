@@ -1,0 +1,8 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","40691","Scenario 8 - Verify sorting option","chromium","2026-12-04","passed","2026-12-04","","ui\flipkart\scnario.spec.ts","",""
+"","16148","Scenario 9 - Verify product filters","chromium","2026-12-04","passed","2026-12-04","","ui\flipkart\scnario.spec.ts","",""
+"","14077","Scenario 10 - Verify cart option","chromium","2026-12-04","passed","2026-12-04","","ui\flipkart\scnario.spec.ts","",""
+"","39658","Scenario 7 - Verify processor search","chromium","2026-12-04","passed","2026-12-04","","ui\flipkart\scnario.spec.ts","",""
+"","934","GET booking without headers and parameters","chromium","2026-12-03","failed","2026-12-03","","api\restful-booker\api-get.spec.ts","",""
+"","11418","Multiple Windows Handling","chromium","2026-12-03","passed","2026-12-03","","ui\browser-contexts\multipleWindows.spec.ts","",""
+"","40489","Scenario 6 - Search for invalid product","chromium","2026-12-04","passed","2026-12-04","","ui\flipkart\scnario.spec.ts","",""
