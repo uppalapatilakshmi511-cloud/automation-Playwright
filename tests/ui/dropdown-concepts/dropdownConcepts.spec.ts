@@ -1,15 +1,21 @@
 import { dropdownConceptsData } from '../../../test-data/dropdown-concepts/dropdownConceptsData';
 import { expect, test } from '../../../fixtures/dropdown-concepts/dropdownConceptsFixtures';
 
-test('Work with native, custom, searchable, and multiple-select dropdowns', async ({
+test('Work with native, custom, searchable, and multiple-select dropdowns', { tag: ["@regression","@smoke"] }, async ({
   dropdownPage,
 }) => {
-  await dropdownPage.selectNativeOption(
+  await dropdownPage.selectNativeOptionByValue(
     dropdownConceptsData.nativeSelect
   );
   await expect(dropdownPage.nativeSelect).toHaveValue('canada');
 
-  await dropdownPage.selectCustomOption(
+  await dropdownPage.selectNativeOptionByIndex(2);
+  await expect(dropdownPage.nativeSelect).toHaveValue('japan');
+
+  await dropdownPage.selectNativeOptionByLabel('Canada');
+  await expect(dropdownPage.nativeSelect).toHaveValue('canada');
+
+  await dropdownPage.selectCustomOption( 
     dropdownConceptsData.customSelect
   );
   await expect(dropdownPage.page.getByRole('button', {
@@ -36,7 +42,7 @@ test('Work with native, custom, searchable, and multiple-select dropdowns', asyn
   }
 });
 
-test('Work with dependent dropdowns and a hover navigation menu', async ({
+test('Work with dependent dropdowns and a hover navigation menu', { tag: ["@regression"] }, async ({
   dropdownPage,
 }) => {
   await dropdownPage.selectDependentOptions(
@@ -52,6 +58,6 @@ test('Work with dependent dropdowns and a hover navigation menu', async ({
     dropdownConceptsData.hoverMenu.option
   );
   await expect(dropdownPage.selectedMenuOption).toHaveText(
-    dropdownConceptsData.hoverMenu.option
+    dropdownConceptsData.hoverMenu.option  
   );
 });

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import path from 'path';
 
-test('Upload multiple files', async ({ page }) => {
+test('Upload multiple files', { tag: ["@regression"] }, async ({ page }) => {
 
     console.log('Multiple file upload test started');
 

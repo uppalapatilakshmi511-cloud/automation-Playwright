@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { LocalStoragePage } from '../../../pages/saucedemo/localStoragePage';
 
-test('Verify Local Storage', async ({ page }) => {
+test('Verify Local Storage', { tag: ["@regression"] }, async ({ page }) => {
 
     const localStoragePage = new LocalStoragePage(page);
 

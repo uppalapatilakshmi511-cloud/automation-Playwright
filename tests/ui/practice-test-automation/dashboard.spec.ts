@@ -1,7 +1,7 @@
 
 import { test, expect } from '@playwright/test';
 
-test('Verify dashboard using saved authentication', async ({ page }) => {
+test('Verify dashboard using saved authentication', { tag: ["@regression"] }, async ({ page }) => {
 
     // Open authenticated page directly
     await page.goto(

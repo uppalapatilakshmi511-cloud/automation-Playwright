@@ -11,7 +11,7 @@ async function handlePopups(page: Page) {
   }
 }
 
-test('Flipkart Fashion and Add to Cart', async ({ page }) => {
+test('Flipkart Fashion and Add to Cart', { tag: ["@regression"] }, async ({ page }) => {
 
   // 1. Open Flipkart
   await page.goto('https://www.flipkart.com/');

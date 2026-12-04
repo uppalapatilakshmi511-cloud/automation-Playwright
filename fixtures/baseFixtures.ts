@@ -2,16 +2,16 @@
 import { test as base, expect } from '@playwright/test';
 
 import { ProductIntegrationPage }
-    from '../../pages/flipkart/productIntegrationPage';
-import { LoginPage } from '../../pages/flipkart/loginPage';
-import { SearchPage } from '../../pages/flipkart/searchPage';
+    from '../pages/flipkart/productIntegrationPage';
+import { LoginPage } from '../pages/flipkart/loginPage';
+import { SearchPage } from '../pages/flipkart/searchPage';
 
 type MyFixtures = {
     productIntegrationPage: ProductIntegrationPage;
     loginPage: LoginPage;
     searchProductPage: SearchPage;
 };
-
+   
 export const test = base.extend<MyFixtures>({
 
     productIntegrationPage: async ({ page }, use) => {

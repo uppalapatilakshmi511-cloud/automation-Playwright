@@ -18,7 +18,7 @@ test.describe('API Authentication Testing', () => {
     // 1. BASIC AUTHENTICATION
     // ---------------------------------
 
-    test('01 - Basic Auth - Positive', async ({ authenticationPage }) => {
+    test('01 - Basic Auth - Positive', { tag: ["@regression"] }, async ({ authenticationPage }) => {
 
         test.skip(
             !data.basic.url || !data.basic.username || !data.basic.password,
@@ -42,7 +42,7 @@ test.describe('API Authentication Testing', () => {
 
     });
 
-    test('02 - Basic Auth - Negative', async ({ authenticationPage }) => {
+    test('02 - Basic Auth - Negative', { tag: ["@regression"] }, async ({ authenticationPage }) => {
 
         test.skip(
             !data.basic.url || !data.basic.username || !data.basic.password,
@@ -66,7 +66,7 @@ test.describe('API Authentication Testing', () => {
     // 2. BEARER TOKEN AUTHENTICATION
     // ---------------------------------
 
-    test('03 - Bearer Token - Positive', async ({ authenticationPage }) => {
+    test('03 - Bearer Token - Positive', { tag: ["@regression"] }, async ({ authenticationPage }) => {
 
         test.skip(
             !data.bearer.url || !data.bearer.token,
@@ -89,7 +89,7 @@ test.describe('API Authentication Testing', () => {
 
     });
 
-    test('04 - Bearer Token - Negative', async ({ authenticationPage }) => {
+    test('04 - Bearer Token - Negative', { tag: ["@regression"] }, async ({ authenticationPage }) => {
 
         test.skip(
             !data.bearer.url,
@@ -114,7 +114,7 @@ test.describe('API Authentication Testing', () => {
     // 3. API KEY AUTHENTICATION
     // ---------------------------------
 
-    test('05 - API Key - Positive', async ({ authenticationPage }) => {
+    test('05 - API Key - Positive', { tag: ["@regression"] }, async ({ authenticationPage }) => {
 
         test.skip(
             !data.apiKey.url || !data.apiKey.key,
@@ -132,7 +132,7 @@ test.describe('API Authentication Testing', () => {
 
     });
 
-    test('06 - API Key - Negative', async ({ authenticationPage }) => {
+    test('06 - API Key - Negative', { tag: ["@regression"] }, async ({ authenticationPage }) => {
 
         test.skip(
             !data.apiKey.url || !data.apiKey.key,
@@ -155,7 +155,7 @@ test.describe('API Authentication Testing', () => {
     // 4. JWT AUTHENTICATION
     // ---------------------------------
 
-    test('07 - JWT - Positive', async ({ authenticationPage }) => {
+    test('07 - JWT - Positive', { tag: ["@regression"] }, async ({ authenticationPage }) => {
 
         test.skip(
             !data.jwt.loginUrl || !data.jwt.protectedUrl ||
@@ -179,7 +179,7 @@ test.describe('API Authentication Testing', () => {
 
     });
 
-    test('08 - JWT - Negative', async ({ authenticationPage }) => {
+    test('08 - JWT - Negative', { tag: ["@regression"] }, async ({ authenticationPage }) => {
 
         test.skip(
             !data.jwt.loginUrl || !data.jwt.username || !data.jwt.password,
@@ -203,7 +203,7 @@ test.describe('API Authentication Testing', () => {
     // 5. SESSION AUTHENTICATION
     // ---------------------------------
 
-    test('09 - Session Auth - Positive', async ({ authenticationPage }) => {
+    test('09 - Session Auth - Positive', { tag: ["@regression"] }, async ({ authenticationPage }) => {
 
         test.skip(
             !data.session.baseURL ||
@@ -228,7 +228,7 @@ test.describe('API Authentication Testing', () => {
 
     });
 
-    test('10 - Session Auth - Negative', async ({ authenticationPage }) => {
+    test('10 - Session Auth - Negative', { tag: ["@regression"] }, async ({ authenticationPage }) => {
 
         test.skip(
             !data.session.baseURL,
@@ -256,7 +256,7 @@ test.describe('API Authentication Testing', () => {
     // 6. SESSION AUTH - CREATE AND UPDATE
     // ---------------------------------
 
-    test('11 - Session Auth - Create and Update Booking', async ({
+    test('11 - Session Auth - Create and Update Booking', { tag: ["@regression"] }, async ({
         authenticationPage
     }) => {
 
@@ -362,7 +362,7 @@ test.describe('API Authentication Testing', () => {
     // 7. OAUTH 2.0 AUTHENTICATION
     // ---------------------------------
 
-    test('12 - OAuth - Positive', async ({ authenticationPage }) => {
+    test('12 - OAuth - Positive', { tag: ["@regression"] }, async ({ authenticationPage }) => {
 
         test.skip(
             !data.oauth.tokenUrl ||
@@ -387,7 +387,7 @@ test.describe('API Authentication Testing', () => {
 
     });
 
-    test('13 - OAuth - Negative', async ({ authenticationPage }) => {
+    test('13 - OAuth - Negative', { tag: ["@regression"] }, async ({ authenticationPage }) => {
 
         test.skip(
             !data.oauth.tokenUrl ||

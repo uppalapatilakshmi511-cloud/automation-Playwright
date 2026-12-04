@@ -22,7 +22,7 @@ const updatedBookingData = {
 // Disable retries temporarily while debugging
 test.describe.configure({ retries: 0 });
 
-test('API Framework Integration - Booking', async ({ api }) => {
+test('API Framework Integration - Booking', { tag: ["@regression"] }, async ({ api }) => {
 
     console.log('API Framework Integration Started');
 

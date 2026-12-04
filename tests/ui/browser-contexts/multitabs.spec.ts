@@ -1,7 +1,7 @@
 import { test } from '@playwright/test';
 import { MultipletabPage } from '../../../pages/browser-contexts/multipletabPage';
 
-test('Multiple Tabs Scenario', async ({ browser }) => {
+test('Multiple Tabs Scenario', { tag: ["@regression"] }, async ({ browser }) => {
 
     const context = await browser.newContext();
 

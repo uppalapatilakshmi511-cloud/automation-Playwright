@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // Scenario 6: Search for an invalid product
-test('Scenario 6 - Search for invalid product', async ({ page }) => {
+test('Scenario 6 - Search for invalid product', { tag: ["@regression"] }, async ({ page }) => {
   await page.goto('https://www.flipkart.com/');
 
   const searchBox = page.getByRole('textbox', {
@@ -21,7 +21,7 @@ test('Scenario 6 - Search for invalid product', async ({ page }) => {
 });
 
 // Scenario 7: Verify processor search
-test('Scenario 7 - Verify processor search', async ({ page }) => {
+test('Scenario 7 - Verify processor search', { tag: ["@regression"] }, async ({ page }) => {
   await page.goto('https://www.flipkart.com/');
 
   const searchBox = page.getByRole('textbox', {
@@ -48,7 +48,7 @@ test('Scenario 7 - Verify processor search', async ({ page }) => {
 });
 
 // Scenario 8: Verify sorting option
-test('Scenario 8 - Verify sorting option', async ({ page }) => {
+test('Scenario 8 - Verify sorting option', { tag: ["@regression"] }, async ({ page }) => {
   await page.goto('https://www.flipkart.com/');
 
   const searchBox = page.getByRole('textbox', {
@@ -76,7 +76,7 @@ test('Scenario 8 - Verify sorting option', async ({ page }) => {
 });
 
 // Scenario 9: Verify product filters
-test('Scenario 9 - Verify product filters', async ({ page }) => {
+test('Scenario 9 - Verify product filters', { tag: ["@regression"] }, async ({ page }) => {
   await page.goto('https://www.flipkart.com/');
 
   const searchBox = page.getByRole('textbox', {
@@ -101,7 +101,7 @@ test('Scenario 9 - Verify product filters', async ({ page }) => {
 });
 
 // Scenario 10: Verify cart option
-test('Scenario 10 - Verify cart option', async ({ page }) => {
+test('Scenario 10 - Verify cart option', { tag: ["@regression"] }, async ({ page }) => {
   await page.goto('https://www.flipkart.com/');
 
   const cart = page.getByText('Cart', {

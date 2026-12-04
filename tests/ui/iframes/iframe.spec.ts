@@ -2,7 +2,7 @@
 import { test } from '@playwright/test';
 import { IframePage } from '../../../pages/qa-journey/iframePage';
 
-test('Iframe interaction testing', async ({ page }) => {
+test('Iframe interaction testing', { tag: ["@regression"] }, async ({ page }) => {
 
     const iframe = new IframePage(page);
 

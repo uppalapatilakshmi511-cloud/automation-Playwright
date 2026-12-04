@@ -1,11 +1,11 @@
 
-import { test, expect } from '../../../fixtures/flipkart/baseFixtures';
+import { test, expect } from '../../../fixtures/baseFixtures';
 
 import productData from '../../../test-data/flipkart/productIntegrationData.json';
 
 test.describe('Flipkart Product Integration', () => {
 
-    test('Verify Flipkart product search integration',
+    test('Verify Flipkart product search integration', { tag: ["@regression"] },
         async ({ page, productIntegrationPage }) => {
 
         // Step 1: Open Flipkart

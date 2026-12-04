@@ -1,11 +1,11 @@
 
 import { test, expect } from '@playwright/test';
 import { MoreDropdownPage } from '../../../pages/flipkart/moreDropdownPage';
-import { Helper } from '../../../utils/helperMethod';
+import { Helper } from '../../../helpers/helperMethodsUI';
 
 test.describe('Flipkart More Dropdown Testing', () => {
 
-    test('Verify More dropdown options', async ({ page }) => {
+    test('Verify More dropdown options', { tag: ["@regression"] }, async ({ page }) => {
 
         const morePage = new MoreDropdownPage(page);
 

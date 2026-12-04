@@ -31,7 +31,7 @@ const bookingSchema = {
   additionalProperties: false
 };
 
-test('POST booking - Schema Validation', async ({ request }) => {
+test('POST booking - Schema Validation', { tag: ["@regression"] }, async ({ request }) => {
 
   // Step 1: Create request data
   const bookingData = {

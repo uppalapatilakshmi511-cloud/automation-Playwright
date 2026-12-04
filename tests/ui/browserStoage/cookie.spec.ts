@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { CookiesPage } from '../../../pages/saucedemo/cookiePage';
 
-test('Verify Cookies', async ({ page, context }) => {
+test('Verify Cookies', { tag: ["@regression"] }, async ({ page, context }) => {
 
     const cookiesPage = new CookiesPage(context);
 

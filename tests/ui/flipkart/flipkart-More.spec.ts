@@ -1,5 +1,5 @@
 import{test,expect} from '@playwright/test';
-test('More 1', async ({page}) => {
+test('More 1', { tag: ["@regression"] }, async ({page}) => {
     await page.goto('https://www.flipkart.com/');
     //await page.pause()
     // click on more option

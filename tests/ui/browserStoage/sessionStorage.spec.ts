@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { SessionStoragePage } from '../../../pages/saucedemo/sessionStorage';
 
-test('Verify Session Storage', async ({ page }) => {
+test('Verify Session Storage', { tag: ["@regression"] }, async ({ page }) => {
 
     const sessionStoragePage = new SessionStoragePage(page);
 

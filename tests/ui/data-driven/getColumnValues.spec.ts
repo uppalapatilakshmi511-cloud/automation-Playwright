@@ -2,7 +2,7 @@ import { test } from '@playwright/test';
 import { getColumnValues } from '../../../utils/getColumnValues';
 import { loginColumnData } from '../../../test-data/examples/loginColumnData';
 
-test('Get column values from login data', async () => {
+test('Get column values from login data', { tag: ["@regression"] }, async () => {
 
   console.log('Get column values test started');
 

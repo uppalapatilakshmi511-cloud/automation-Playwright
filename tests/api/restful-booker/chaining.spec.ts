@@ -1,6 +1,6 @@
 import { test, expect } from '../../../fixtures/apiFixtures';
 
-test('Complete API chaining - Booking', async ({ api }) => {
+test('Complete API chaining - Booking', { tag: ["@regression"] }, async ({ api }) => {
 
     // STEP 1: Authentication
 

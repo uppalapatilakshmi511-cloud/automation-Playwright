@@ -1,5 +1,5 @@
 
-import { test, expect } from '../../../fixtures/flipkart/baseFixtures';
+import { test, expect } from '../../../fixtures/baseFixtures';
 import type { Browser, BrowserContext, Page } from '@playwright/test';
 
 import { LoginPage } from '../../../pages/flipkart/loginPage';
@@ -81,7 +81,7 @@ test.describe('Flipkart login and product search', () => {
   });
 
   test(
-    'Search products, add available products and verify cart',
+    'Search products, add available products and verify cart', { tag: ["@regression"] },
     async () => {
       const cartProductNames: string[] = [];
 

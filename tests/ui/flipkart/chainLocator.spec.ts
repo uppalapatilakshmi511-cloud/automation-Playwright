@@ -1,8 +1,8 @@
 
-import { test, expect } from '../../../fixtures/flipkart/baseFixtures';
+import { test, expect } from '../../../fixtures/baseFixtures';
 import { ChainLocatorPage } from '../../../pages/flipkart/chainLocatorPage';
 
-test('Chain Locator Testing', async ({ page }) => {
+test('Chain Locator Testing', { tag: ["@regression"] }, async ({ page }) => {
 
     const chainPage = new ChainLocatorPage(page);
 

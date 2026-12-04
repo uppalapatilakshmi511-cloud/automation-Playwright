@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('jQuery UI dropdown concepts', async ({ page }) => {
+test('jQuery UI dropdown concepts', { tag: ["@regression"] }, async ({ page }) => {
 
     await page.goto('https://jqueryui.com/selectmenu/');
 

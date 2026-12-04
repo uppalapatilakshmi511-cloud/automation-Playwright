@@ -1,5 +1,5 @@
-import { Page } from '@playwright/test';
-import { EnvironmentManager } from './enviornmentManager';
+import type { Page } from '@playwright/test';
+import { EnvironmentManager } from '../config/environmentManager';
 
 export class Helper {
 

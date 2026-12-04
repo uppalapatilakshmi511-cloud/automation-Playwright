@@ -1,7 +1,7 @@
-import { test, expect } from '../../../fixtures/flipkart/baseFixtures';
+import { test, expect } from '../../../fixtures/baseFixtures';
 
 // Scenario 1: Verify Flipkart homepage
-test('Scenario 1 - Verify Flipkart homepage', async ({ page }) => {
+test('Scenario 1 - Verify Flipkart homepage', { tag: ["@regression"] }, async ({ page }) => {
   await page.goto('https://www.flipkart.com/');
 
   await expect(page).toHaveURL(/flipkart\.com/);
@@ -14,14 +14,14 @@ test('Scenario 1 - Verify Flipkart homepage', async ({ page }) => {
 });
 
 // Scenario 2: Verify Login option
-test('Scenario 2 - Verify Login option', async ({ loginPage }) => {
+test('Scenario 2 - Verify Login option', { tag: ["@regression"] }, async ({ loginPage }) => {
   await loginPage.openHomePage();
   await loginPage.clickLogin();
  // await loginPage.fillMobileNumber('1234567898');
 });
 
 // Scenario 3: Search for a product
-test('Scenario 3 - Search for a product', async ({ page }) => {
+test('Scenario 3 - Search for a product', { tag: ["@regression"] }, async ({ page }) => {
   await page.goto('https://www.flipkart.com/');
 
  const searchBox = page.getByRole('textbox', {
@@ -37,7 +37,7 @@ test('Scenario 3 - Search for a product', async ({ page }) => {
 });
 
 // Scenario 4: Verify search results page
-test('Scenario 4 - Verify search results', async ({ page }) => {
+test('Scenario 4 - Verify search results', { tag: ["@regression"] }, async ({ page }) => {
   await page.goto('https://www.flipkart.com/');
 
   const searchBox = page.getByRole('textbox', {
@@ -60,7 +60,7 @@ test('Scenario 4 - Verify search results', async ({ page }) => {
 });
 
 // Scenario 5: Verify search box accepts text
-test('Scenario 5 - Verify product search input', async ({ page }) => {
+test('Scenario 5 - Verify product search input', { tag: ["@regression"] }, async ({ page }) => {
   await page.goto('https://www.flipkart.com/');
   const searchBox = page.getByRole('textbox', {
     name: 'Search for Products, Brands',

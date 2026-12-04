@@ -1,8 +1,8 @@
-import { test } from '../../../fixtures/flipkart/baseFixtures';
+import { test } from '../../../fixtures/baseFixtures';
 import { SearchData } from '../../../test-data/flipkart/searchData';
 
 // Data-driven search test: each configured product is searched and verified in sequence.
-test('Search for all configured products', async ({ page, loginPage, searchProductPage }) => {
+test('Search for all configured products', { tag: ["@regression"] }, async ({ page, loginPage, searchProductPage }) => {
   test.setTimeout(300000);
   await page.goto('https://www.flipkart.com/');
   await loginPage.closeLoginPopupIfVisible();

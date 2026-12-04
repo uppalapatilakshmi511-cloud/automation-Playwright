@@ -1,56 +1,64 @@
+
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
+import { EnvironmentManager } from './config/environmentManager';
 
 dotenv.config();
 
 export default defineConfig({
 
+    // Test folder
     testDir: './tests',
 
+    // Maximum time for each test
     timeout: 60000,
 
+    // Maximum time for each assertion
     expect: {
         timeout: 10000
     },
 
+    // Parallel execution
     fullyParallel: true,
 
-    workers: 2,
+    // Number of workers
+    workers: process.env.CI ? 1 : 3,
 
-    retries: 2,
+    // Retry failed tests
+    retries: process.env.CI ? 1 : 0,
 
+    // Test reports
     reporter: [
         ['list'],
-        ['html', { open: 'never' }]
+        ['html', {
+            outputFolder: 'playwright-report',
+            open: 'never'
+        }]
     ],
 
+    // Common browser settings
     use: {
-        baseURL: process.env.BASE_URL,
-        headless: false,
+        baseURL: EnvironmentManager.getOptionalBaseUrl(),
+
+        headless: process.env.CI === 'true',
+
         screenshot: 'only-on-failure',
+
         video: 'retain-on-failure',
+
         trace: 'on-first-retry'
     },
 
+    // Browser projects
     projects: [
+
         {
             name: 'chromium',
             use: {
                 ...devices['Desktop Chrome']
             }
-        },
-        // {
-        //     name: 'firefox',
-        //     use: {
-        //         ...devices['Desktop Firefox']
-        //     }
-        // },
-        // {
-        //     name: 'webkit',
-        //     use: {
-        //         ...devices['Desktop Safari']
-        //     }
-        // }
+        }
+
     ]
 
 });

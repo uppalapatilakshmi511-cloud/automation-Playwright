@@ -5,7 +5,7 @@ import { AlertPage } from '../../../pages/the-internet/alertPage';
 test.describe('JavaScript Alert Functionality', () => {
 
   // Scenario 1: JS Alert - Click OK
-  test('Handle JS Alert and click OK', async ({ page }) => {
+  test('Handle JS Alert and click OK', { tag: ["@regression","@smoke"] }, async ({ page }) => {
     const alertPage = new AlertPage(page);
 
     await alertPage.openAlertPage();
@@ -18,7 +18,7 @@ test.describe('JavaScript Alert Functionality', () => {
   });
 
   // Scenario 2: JS Confirm - Click OK
-  test('Handle JS Confirm and click OK', async ({ page }) => {
+  test('Handle JS Confirm and click OK', { tag: ["@regression"] }, async ({ page }) => {
     const alertPage = new AlertPage(page);
 
     await alertPage.openAlertPage();
@@ -31,7 +31,7 @@ test.describe('JavaScript Alert Functionality', () => {
   });
 
   // Scenario 3: JS Confirm - Click Cancel
-  test('Handle JS Confirm and click Cancel', async ({ page }) => {
+  test('Handle JS Confirm and click Cancel', { tag: ["@regression"] }, async ({ page }) => {
     const alertPage = new AlertPage(page);
 
     await alertPage.openAlertPage();
@@ -44,7 +44,7 @@ test.describe('JavaScript Alert Functionality', () => {
   });
 
   // Scenario 4: JS Prompt - Enter text and click OK
-  test('Handle JS Prompt and enter text', async ({ page }) => {
+  test('Handle JS Prompt and enter text', { tag: ["@regression"] }, async ({ page }) => {
     const alertPage = new AlertPage(page);
 
     await alertPage.openAlertPage();
@@ -57,7 +57,7 @@ test.describe('JavaScript Alert Functionality', () => {
   });
 
   // Scenario 5: JS Prompt - Click Cancel
-  test('Handle JS Prompt and click Cancel', async ({ page }) => {
+  test('Handle JS Prompt and click Cancel', { tag: ["@regression"] }, async ({ page }) => {
     const alertPage = new AlertPage(page);
 
     await alertPage.openAlertPage();

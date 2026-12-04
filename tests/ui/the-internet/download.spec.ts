@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import path from 'path';
 import fs from 'fs';
 
-test('Download a single file into project downloads folder', async ({ page }) => {
+test('Download a single file into project downloads folder', { tag: ["@regression"] }, async ({ page }) => {
 
     await page.goto('https://the-internet.herokuapp.com/download');
 

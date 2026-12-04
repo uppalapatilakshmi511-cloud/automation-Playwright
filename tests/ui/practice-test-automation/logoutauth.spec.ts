@@ -1,7 +1,7 @@
 
 import { test, expect } from '@playwright/test';
 
-test('Verify logout functionality', async ({ page }) => {
+test('Verify logout functionality', { tag: ["@regression"] }, async ({ page }) => {
 
     // Open logged-in page
     await page.goto(

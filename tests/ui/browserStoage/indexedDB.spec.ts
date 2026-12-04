@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 
 import { IndexedDBPage } from '../../../pages/saucedemo/indexedDBPage';
 
-test('Verify multiple products in IndexedDB', async ({ page }) => {
+test('Verify multiple products in IndexedDB', { tag: ["@regression"] }, async ({ page }) => {
 
     const indexedDBPage = new IndexedDBPage(page);
 

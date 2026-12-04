@@ -1,7 +1,7 @@
 
 import { test, expect } from '@playwright/test';
 
-test('Types of Waits in Playwright', async ({ page }) => {
+test('Types of Waits in Playwright', { tag: ["@regression"] }, async ({ page }) => {
 
     // Step 1: Open website
     await page.goto('https://the-internet.herokuapp.com/dynamic_loading/1');

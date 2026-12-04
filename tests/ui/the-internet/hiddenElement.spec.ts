@@ -1,7 +1,7 @@
 
 import { test, expect } from '@playwright/test';
 
-test('Verify hidden element', async ({ page }) => {
+test('Verify hidden element', { tag: ["@regression"] }, async ({ page }) => {
 
     await page.goto('https://the-internet.herokuapp.com/dynamic_loading/1');
 

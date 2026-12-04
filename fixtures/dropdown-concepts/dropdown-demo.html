@@ -6,7 +6,6 @@
   </head>
   <body>
     <h1>Dropdown concepts</h1>
-
     <label for="native-country">Native select</label>
     <select id="native-country">
       <option value="">Choose a country</option>
@@ -14,9 +13,7 @@
       <option value="japan">Japan</option>
     </select>
 
-    <button id="custom-select" type="button" aria-haspopup="listbox" aria-expanded="false">
-      Choose color
-    </button>
+    <button id="custom-select" type="button" aria-haspopup="listbox" aria-expanded="false">Choose color</button>
     <ul id="custom-options" role="listbox" aria-label="Colors" hidden>
       <li role="option" tabindex="0">Red</li>
       <li role="option" tabindex="0">Green</li>
@@ -31,9 +28,7 @@
       <li role="option" tabindex="0">Tokyo</li>
     </ul>
 
-    <button id="multi-select-toggle" type="button" aria-expanded="false">
-      Choose fruits
-    </button>
+    <button id="multi-select-toggle" type="button" aria-expanded="false">Choose fruits</button>
     <fieldset id="multi-select-options" hidden>
       <legend>Fruits</legend>
       <label><input type="checkbox" value="Apple">Apple</label>
@@ -52,9 +47,7 @@
       <option value="">Choose a city</option>
     </select>
 
-    <button id="products-menu" type="button" aria-haspopup="menu" aria-expanded="false">
-      Products
-    </button>
+    <button id="products-menu" type="button" aria-haspopup="menu" aria-expanded="false">Products</button>
     <div id="products-options" role="menu" aria-label="Products" hidden>
       <a href="#electronics" role="menuitem">Electronics</a>
       <a href="#books" role="menuitem">Books</a>
@@ -123,7 +116,7 @@
       });
       productsMenu.addEventListener('click', () => {
         productsOptions.hidden = !productsOptions.hidden;
-        productsMenu.setAttribute('aria-expanded', String(!productsOptions.hidden));
+        productsMenu.setAttribute('aria-expanded', 'true');
       });
       productsOptions.addEventListener('click', (event) => {
         const option = event.target.closest('[role="menuitem"]');

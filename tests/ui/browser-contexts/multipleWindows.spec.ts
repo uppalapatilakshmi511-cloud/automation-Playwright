@@ -2,7 +2,7 @@
 import { test } from '@playwright/test';
 import { MultipleWindowsPage } from '../../../pages/browser-contexts/multipleWindowPage';
 
-test('Multiple Windows Handling', async ({ page }) => {
+test('Multiple Windows Handling', { tag: ["@regression"] }, async ({ page }) => {
 
     const windows = new MultipleWindowsPage(page);
 

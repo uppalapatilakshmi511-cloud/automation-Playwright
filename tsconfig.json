@@ -17,5 +17,5 @@
      "test-data",
     "tests",
     "playwright.config.ts"
-   ]
+, "fixtures/baseFixtures.ts", "fixtures/apiFixtures.ts"   ]
 }

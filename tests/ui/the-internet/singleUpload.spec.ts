@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import path from 'path';
 
-test('Upload my resume PDF document', async ({ page }) => {
+test('Upload my resume PDF document', { tag: ["@regression"] }, async ({ page }) => {
 
     // Step 1: Open upload website
     await page.goto('https://the-internet.herokuapp.com/upload');

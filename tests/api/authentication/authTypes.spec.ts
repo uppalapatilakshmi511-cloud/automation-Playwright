@@ -5,7 +5,7 @@ import { AuthenticationPage } from '../../../pages/api/authenticationPage';
 
 test.describe('API Authentication Testing', () => {
 
-    test('01 - Basic Auth - Positive', async ({ request }) => {
+    test('01 - Basic Auth - Positive', { tag: ["@regression"] }, async ({ request }) => {
 
         const auth = new AuthenticationPage(request);
 
@@ -24,7 +24,7 @@ test.describe('API Authentication Testing', () => {
         console.log('Basic Authentication Successful');
     });
 
-    test('02 - Basic Auth - Negative', async ({ request }) => {
+    test('02 - Basic Auth - Negative', { tag: ["@regression"] }, async ({ request }) => {
 
         const auth = new AuthenticationPage(request);
 
@@ -41,7 +41,7 @@ test.describe('API Authentication Testing', () => {
 
     // BEARER TOKEN
 
-    test('03 - Bearer Token - Positive', async ({ request }) => {
+    test('03 - Bearer Token - Positive', { tag: ["@regression"] }, async ({ request }) => {
 
         const response = await request.get(data.bearer.url, {
             headers: { Authorization: `Bearer ${data.bearer.token}` }
@@ -55,7 +55,7 @@ test.describe('API Authentication Testing', () => {
         console.log('Bearer Authentication Successful');
     });
 
-    test('04 - Bearer Token - Negative', async ({ request }) => {
+    test('04 - Bearer Token - Negative', { tag: ["@regression"] }, async ({ request }) => {
 
         const response = await request.get(data.bearer.url);
 
@@ -67,7 +67,7 @@ test.describe('API Authentication Testing', () => {
 
     // API KEY
 
-    test('05 - API Key - Positive', async ({ request }) => {
+    test('05 - API Key - Positive', { tag: ["@regression"] }, async ({ request }) => {
 
         test.skip(!data.apiKey.url || !data.apiKey.key,
             'Configure API_KEY_URL and API_KEY in .env');
@@ -81,7 +81,7 @@ test.describe('API Authentication Testing', () => {
         console.log('API Key Authentication Successful');
     });
 
-    test('06 - API Key - Negative', async ({ request }) => {
+    test('06 - API Key - Negative', { tag: ["@regression"] }, async ({ request }) => {
 
         test.skip(!data.apiKey.url,
             'Configure API_KEY_URL in .env');
@@ -98,7 +98,7 @@ test.describe('API Authentication Testing', () => {
 
     // JWT
 
-    test('07 - JWT - Positive', async ({ request }) => {
+    test('07 - JWT - Positive', { tag: ["@regression"] }, async ({ request }) => {
 
         test.skip(
             !data.jwt.loginUrl || !data.jwt.protectedUrl ||
@@ -129,7 +129,7 @@ test.describe('API Authentication Testing', () => {
         console.log('JWT Authentication Successful');
     });
 
-    test('08 - JWT - Negative', async ({ request }) => {
+    test('08 - JWT - Negative', { tag: ["@regression"] }, async ({ request }) => {
 
         test.skip(!data.jwt.protectedUrl,
             'Configure JWT_PROTECTED_URL in .env');
@@ -146,7 +146,7 @@ test.describe('API Authentication Testing', () => {
 
     // SESSION AUTHENTICATION
 
-    test('09 - Session Auth - Positive', async ({ request }) => {
+    test('09 - Session Auth - Positive', { tag: ["@regression"] }, async ({ request }) => {
 
         // Login
         const loginResponse = await request.post(`${data.session.baseURL}/auth`, {
@@ -212,7 +212,7 @@ test.describe('API Authentication Testing', () => {
         console.log('Session Authentication Successful');
     });
 
-    test('10 - Session Auth - Negative', async ({ request }) => {
+    test('10 - Session Auth - Negative', { tag: ["@regression"] }, async ({ request }) => {
 
         const response = await request.post(
             `${data.session.baseURL}/auth`,
@@ -236,7 +236,7 @@ test.describe('API Authentication Testing', () => {
 
     // OAUTH 2.0
 
-    test('11 - OAuth - Positive', async ({ request }) => {
+    test('11 - OAuth - Positive', { tag: ["@regression"] }, async ({ request }) => {
 
         test.skip(
             !data.oauth.tokenUrl || !data.oauth.protectedUrl ||
@@ -268,7 +268,7 @@ test.describe('API Authentication Testing', () => {
         console.log('OAuth Authentication Successful');
     });
 
-    test('12 - OAuth - Negative', async ({ request }) => {
+    test('12 - OAuth - Negative', { tag: ["@regression"] }, async ({ request }) => {
 
         test.skip(!data.oauth.protectedUrl,
             'Configure OAUTH_PROTECTED_URL in .env');

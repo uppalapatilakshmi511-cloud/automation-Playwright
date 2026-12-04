@@ -6,7 +6,7 @@ const baseURL = 'https://restful-booker.herokuapp.com';
 test.describe('Negative API Testing', () => {
 
   // Scenario 1: GET booking with an invalid ID
-  test('GET booking with invalid ID', async ({ request }) => {
+  test('GET booking with invalid ID', { tag: ["@regression","@negative"] }, async ({ request }) => {
 
     const response = await request.get(
       `${baseURL}/booking/99999999`
@@ -21,7 +21,7 @@ test.describe('Negative API Testing', () => {
 
 
   // Scenario 2: POST booking without firstname
-  test('POST booking without firstname', async ({ request }) => {
+  test('POST booking without firstname', { tag: ["@regression","@negative"] }, async ({ request }) => {
 
     const bookingData = {
       lastname: 'Tester',
@@ -52,7 +52,7 @@ test.describe('Negative API Testing', () => {
 
 
   // Scenario 3: POST booking with invalid totalprice
-  test('POST booking with invalid totalprice', async ({ request }) => {
+  test('POST booking with invalid totalprice', { tag: ["@regression","@negative"] }, async ({ request }) => {
 
     const bookingData = {
       firstname: 'Lakshmi',
@@ -90,7 +90,7 @@ test.describe('Negative API Testing', () => {
   });
 
   // Scenario 4: POST booking with an empty body
-  test('POST booking with empty body', async ({ request }) => {
+  test('POST booking with empty body', { tag: ["@regression","@negative"] }, async ({ request }) => {
 
     const response = await request.post(
       `${baseURL}/booking`,

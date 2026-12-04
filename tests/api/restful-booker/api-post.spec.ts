@@ -1,7 +1,7 @@
 
 import { expect, test } from '@playwright/test';
 
-test('POST booking without headers', async ({ request }) => {
+test('POST booking without headers', { tag: ["@regression"] }, async ({ request }) => {
 
   const url = 'https://restful-booker.herokuapp.com/booking';
 

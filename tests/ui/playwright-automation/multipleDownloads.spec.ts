@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import path from 'path';
 import fs from 'fs';
 
-test('Download multiple files', async ({ page }) => {
+test('Download multiple files', { tag: ["@regression"] }, async ({ page }) => {
     const downloadFolder = path.resolve('downloads');
     await fs.promises.mkdir(downloadFolder, { recursive: true });
 

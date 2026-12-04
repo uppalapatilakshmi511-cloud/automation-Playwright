@@ -1,7 +1,7 @@
 
 import { expect, test } from '@playwright/test';
 
-test('GET booking with headers', async ({ request }) => {
+test('GET booking with headers', { tag: ["@regression"] }, async ({ request }) => {
 
   // Booking ID
   const bookingId = 1;

@@ -25,8 +25,16 @@ export class DropdownConceptsPage {
     this.selectedMenuOption = page.locator('#selected-menu-option');
   }
 
-  async selectNativeOption(option: string) {
-    await this.nativeSelect.selectOption({ label: option });
+  async selectNativeOptionByValue(value: string) {
+    await this.nativeSelect.selectOption({ value });
+  }
+
+  async selectNativeOptionByIndex(index: number) {
+    await this.nativeSelect.selectOption({ index });
+  }
+
+  async selectNativeOptionByLabel(label: string) {
+    await this.nativeSelect.selectOption({ label });
   }
 
   async selectCustomOption(option: string) {
