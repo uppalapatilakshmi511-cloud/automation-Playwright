@@ -5,14 +5,27 @@
   "type": "commonjs",
   "scripts": {
     "test": "playwright test",
+    "pretest": "npm run allure:clean",
+
     "smoke": "playwright test --grep @smoke --project=chromium",
+    "presmoke": "npm run allure:clean",
+
     "regression": "playwright test --grep @regression --project=chromium",
+    "preregression": "npm run allure:clean",
+
     "test:ui": "playwright test tests/ui --project=chromium",
+    "pretest:ui": "npm run allure:clean",
+
     "test:api": "playwright test tests/api --project=chromium",
+    "pretest:api": "npm run allure:clean",
+
     "typecheck": "tsc --noEmit",
-    "allure:clean": "node -e \"require('fs').rmSync('allure/allure-results',{recursive:true,force:true})\"",
+
+    "allure:clean": "node -e \"const fs=require('fs'); ['allure/allure-results','allure/allure-report'].forEach(p=>fs.rmSync(p,{recursive:true,force:true}))\"",
+
     "allure:generate": "node utils/generate-allure-report.cjs",
-    "allure:open": "allure open"
+
+    "allure:open": "allure open allure/allure-report"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
