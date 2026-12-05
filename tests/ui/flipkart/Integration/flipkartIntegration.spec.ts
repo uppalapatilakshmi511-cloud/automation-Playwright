@@ -57,7 +57,7 @@ test('Scenario 8 - Verify sorting option', { tag: ["@regression"] }, async ({ pa
 
   await expect(searchBox).toBeVisible();
 
-  await searchBox.fill('Laptop');
+  await searchBox.fill('samsung galaxy s23 ultra');
   await searchBox.press('Enter');
 
   await expect(page).toHaveURL(/search/, {
