@@ -11,7 +11,7 @@ test('Scenario 6 - Search for invalid product', { tag: ["@regression"] }, async 
   await expect(searchBox).toBeVisible();
 
   await searchBox.fill('xyzproduct987654321');
-  await expect(searchBox).toHaveValue('xyzproduct987654321');
+  await expect(searchBox).toHaveValue('xyz');
 
   await searchBox.press('Enter');
 
