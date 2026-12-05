@@ -109,4 +109,16 @@ test('Scenario 10 - Verify cart option', { tag: ["@regression"] }, async ({ page
   }).first();
 
   await expect(cart).toBeVisible();
+  // Scenario 10: Verify cart option
+test('Scenario 11 - Verify cart option 2', { tag: ["@regression"] }, async ({ page }) => {
+  await page.goto('https://www.flipkart.com/');
+
+  const cart = page.getByText('Cart', {
+    exact: true
+  }).first();
+
+  await expect(cart).toBeVisible();
 });
+}
+);
+
