@@ -1,0 +1,9 @@
+Starting browser and logging in
+Homepage opened
+Entering mobile number
+Mobile number entered successfully
+Waiting for manual OTP verification
+Complete the OTP verification in the browser
+All product verification steps completed
+Closing browser context
+Browser closed successfully

@@ -1,0 +1,24 @@
+Starting browser and logging in
+Homepage opened
+Entering mobile number
+Mobile number entered successfully
+Waiting for manual OTP verification
+Complete the OTP verification in the browser
+Manual OTP verification completed
+Login completed successfully
+Starting test execution
+Total products to search: 3
+Searching product: iPhone
+Searching for: iPhone
+Search results loaded
+iPhone search result is visible
+Applying filters for: iPhone
+Filter selected: Price -- Low to High
+Checking filter: Network Type 5G
+Network Type section opened
+5G selected successfully
+Filter processing completed: iPhone
+After Each Hook: Test execution completed
+All product verification steps completed
+Closing browser context
+Browser closed successfully

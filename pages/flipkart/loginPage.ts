@@ -46,17 +46,24 @@ export class LoginPage {
 
         await this.fillMobileNumber(mobileNumber);
 
+        await this.page.getByRole('button', {
+            name: /continue|request otp/i
+        }).click();
+
         console.log('Mobile number entered successfully');
     }
 
-    // Manual OTP verification
+    // Wait for manual OTP verification to complete in the browser.
     async enterOtpManually() {
 
         console.log(
-            'Enter the OTP in the browser, complete verification, then resume in Playwright Inspector'
+            'Complete the OTP verification in the browser'
         );
 
-        await this.page.pause();
+        await this.page.getByTitle('Login').waitFor({
+            state: 'hidden',
+            timeout: 0
+        });
 
         console.log('Manual OTP verification completed');
     }

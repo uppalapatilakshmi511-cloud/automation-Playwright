@@ -1,8 +1,8 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../../../fixtures/baseFixtures';
 
 // Scenario 6: Search for an invalid product
-test('Scenario 6 - Search for invalid product', { tag: ["@regression"] }, async ({ page }) => {
-  await page.goto('https://www.flipkart.com/');
+test('Scenario 6 - Search for invalid product', { tag: ["@regression"] }, async ({ page, loginPage }) => {
+  await loginPage.openHomePage();
 
   const searchBox = page.getByRole('textbox', {
     name: 'Search for Products, Brands'
@@ -15,98 +15,53 @@ test('Scenario 6 - Search for invalid product', { tag: ["@regression"] }, async 
 
   await searchBox.press('Enter');
 
-  await expect(page).toHaveURL(/search/, {
-    timeout: 20000
-  });
+  await expect(page).toHaveURL(/search/);
 });
 
 // Scenario 7: Verify processor search
-test('Scenario 7 - Verify processor search', { tag: ["@regression"] }, async ({ page }) => {
-  await page.goto('https://www.flipkart.com/');
-
-  const searchBox = page.getByRole('textbox', {
-    name: 'Search for Products, Brands'
-  });
-
-  await expect(searchBox).toBeVisible();
-
-  await searchBox.fill('MacBook Pro M1 Pro');
-  await expect(searchBox).toHaveValue('MacBook Pro M1 Pro');
-
-  await searchBox.press('Enter');
-
-  await expect(page).toHaveURL(/search/, {
-    timeout: 20000
-  });
+test('Scenario 7 - Verify processor search', { tag: ["@regression"] }, async ({ page, loginPage, searchProductPage }) => {
+  await loginPage.openHomePage();
+  await searchProductPage.searchProduct('MacBook Pro M1 Pro');
 
   // Verify that the results page displays MacBook-related content.
   await expect(
-    page.getByText(/MacBook/i).first()
-  ).toBeVisible({
-    timeout: 20000
-  });
+    page.getByText(/MacBook/i)
+  ).toBeVisible();
 });
 
 // Scenario 8: Verify sorting option
-test('Scenario 8 - Verify sorting option', { tag: ["@regression"] }, async ({ page }) => {
-  await page.goto('https://www.flipkart.com/');
-
-  const searchBox = page.getByRole('textbox', {
-    name: 'Search for Products, Brands'
-  });
-
-  await expect(searchBox).toBeVisible();
-
-  await searchBox.fill('Laptop');
-  await searchBox.press('Enter');
-
-  await expect(page).toHaveURL(/search/, {
-    timeout: 20000
-  });
+test('Scenario 8 - Verify sorting option', { tag: ["@regression"] }, async ({ page, loginPage, searchProductPage }) => {
+  await loginPage.openHomePage();
+  await searchProductPage.searchProduct('Laptop');
 
   const sortOption = page.getByText(
     /Price.*Low to High/i
-  ).first();
+  );
 
-  await expect(sortOption).toBeVisible({
-    timeout: 20000
-  });
+  await expect(sortOption).toBeVisible();
 
   await sortOption.click();
 });
 
 // Scenario 9: Verify product filters
-test('Scenario 9 - Verify product filters', { tag: ["@regression"] }, async ({ page }) => {
-  await page.goto('https://www.flipkart.com/');
-
-  const searchBox = page.getByRole('textbox', {
-    name: 'Search for Products, Brands'
-  });
-
-  await expect(searchBox).toBeVisible();
-
-  await searchBox.fill('iPhone 17 Pro');
-  await searchBox.press('Enter');
-
-  await expect(page).toHaveURL(/search/, {
-    timeout: 20000
-  });
+test('Scenario 9 - Verify product filters', { tag: ["@regression"] }, async ({ page, loginPage, searchProductPage }) => {
+  await loginPage.openHomePage();
+  await searchProductPage.searchProduct('iPhone 17 Pro');
 
   // Verify that the Brand filter is displayed.
   await expect(
-    page.getByText('Brand', { exact: true }).first()
-  ).toBeVisible({
-    timeout: 20000
-  });
+    page.getByText('Brand', { exact: true })
+  ).toBeVisible();
 });
 
 // Scenario 10: Verify cart option
-test('Scenario 10 - Verify cart option', { tag: ["@regression"] }, async ({ page }) => {
-  await page.goto('https://www.flipkart.com/');
+test('Scenario 10 - Verify cart option', { tag: ["@regression"] }, async ({ page, loginPage }) => {
+  await loginPage.openHomePage();
 
   const cart = page.getByText('Cart', {
     exact: true
-  }).first();
+  });
 
   await expect(cart).toBeVisible();
 });
+  

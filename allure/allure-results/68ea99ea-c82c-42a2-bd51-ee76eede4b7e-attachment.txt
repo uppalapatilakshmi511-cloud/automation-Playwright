@@ -1,0 +1,42 @@
+Starting browser and logging in
+Homepage opened
+Entering mobile number
+Mobile number entered successfully
+Waiting for manual OTP verification
+Complete the OTP verification in the browser
+Manual OTP verification completed
+Login completed successfully
+Starting test execution
+Total products to search: 3
+Searching product: iPhone
+Searching for: iPhone
+Search results loaded
+iPhone search result is visible
+Applying filters for: iPhone
+Filter selected: Price -- Low to High
+Checking filter: Network Type 5G
+Network Type section opened
+5G selected successfully
+Filter processing completed: iPhone
+Product opened successfully
+Checking product availability
+Product is available
+Looking for Add to Cart button
+Cart element clicked
+Opening cart verification
+Opening cart
+Cart opened successfully
+Cart page opened successfully
+Entering delivery PIN code: 500081
+Delivery PIN code popup is not displayed for this product
+Verifying product: iPhone
+Cart page opened for product verification
+Product verified successfully: iPhone
+Product added and verified: iPhone
+Homepage opened
+Searching product: Samsung
+Searching for: Samsung
+After Each Hook: Test execution completed
+All product verification steps completed
+Closing browser context
+Browser closed successfully

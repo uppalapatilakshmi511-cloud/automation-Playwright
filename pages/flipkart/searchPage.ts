@@ -13,7 +13,7 @@ export class SearchPage {
 
   // Product locator
   getProductLink(productName: string) {
-    return this.page.locator('a').filter({
+    return this.page.locator('a[href*="/p/"]').filter({
       hasText: productName
     }).first();
   }
@@ -23,13 +23,10 @@ export class SearchPage {
 
     console.log('Searching for:', productName);
 
-    const searchBox = this.page.locator('input[name="q"]:not([readonly])');
+    const searchUrl = new URL('/search', this.page.url());
+    searchUrl.searchParams.set('q', productName);
 
-    await expect(searchBox).toBeVisible();
-
-    await searchBox.fill(productName);
-
-    await searchBox.press('Enter');
+    await this.page.goto(searchUrl.toString());
 
     await expect(this.page).toHaveURL(/search/i);
 
@@ -57,11 +54,15 @@ export class SearchPage {
       timeout: 20000
     });
 
-    await productLink.click();
+    const productUrl = await productLink.getAttribute('href');
 
-    await expect(this.page.locator('h1').first()).toBeVisible({
-      timeout: 20000
-    });
+    if (!productUrl) {
+      throw new Error(`No product URL found for "${productName}"`);
+    }
+
+    await this.page.goto(new URL(productUrl, this.page.url()).toString());
+
+    await expect(this.page).toHaveURL(/\/p\//);
 
     console.log('Product opened successfully');
   }

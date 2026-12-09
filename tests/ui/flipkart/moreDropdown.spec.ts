@@ -1,7 +1,7 @@
 
 import { test, expect } from '@playwright/test';
 import { MoreDropdownPage } from '../../../pages/flipkart/moreDropdownPage';
-import { Helper } from '../../../helpers/helperMethodsUI';
+import { Helper } from '../../../utils/helperMethodsUI';
 
 test.describe('Flipkart More Dropdown Testing', () => {
 

@@ -1,0 +1,9 @@
+Searching for: iPhone
+Search results loaded
+iPhone search result is visible
+Searching for: Samsung
+Search results loaded
+Samsung search result is visible
+Searching for: Laptop
+Search results loaded
+Laptop search result is visible

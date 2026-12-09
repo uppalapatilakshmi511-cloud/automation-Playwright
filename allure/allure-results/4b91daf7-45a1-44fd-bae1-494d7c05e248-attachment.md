@@ -1,0 +1,1330 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: ui\flipkart\flipkart-endtoend.spec.ts >> Flipkart login and product search >> Search products, add available products and verify cart
+- Location: tests\ui\flipkart\flipkart-endtoend.spec.ts:83:3
+
+# Error details
+
+```
+Error: expect(page).toHaveURL(expected) failed
+
+Expected pattern: /\/p\//
+Received string:  "https://www.flipkart.com/laptops/pr?sid=6bo,b5g&q=Laptop&otracker=categorytree"
+Timeout: 10000ms
+
+Call log:
+  - Expect "toHaveURL" with timeout 10000ms
+    2 × locator resolved to <html lang="en">…</html>
+      - unexpected value "https://www.flipkart.com/laptops/pr?sid=6bo,b5g&q=Laptop&otracker=categorytree"
+    18 × locator resolved to <html class="" lang="en">…</html>
+       - unexpected value "https://www.flipkart.com/laptops/pr?sid=6bo,b5g&q=Laptop&otracker=categorytree"
+
+```
+
+```yaml
+- link "Flipkart":
+  - /url: /
+  - img "Flipkart"
+- link "Explore Plus":
+  - /url: /plus
+  - text: Explore Plus
+  - img
+- textbox "Search for products, brands and more": Laptop
+- button:
+  - img
+- text: lakshmi
+- img
+- link "Become a Seller":
+  - /url: https://seller.flipkart.com/sell-online/?utm_source=fkwebsite&utm_medium=websitedirect
+- text: More
+- img
+- link "15 Cart":
+  - /url: /viewcart?exploreMode=true&preference=FLIPKART
+  - img
+  - text: 15 Cart
+- text: Electronics
+- img
+- text: TVs & Appliances
+- img
+- text: Men
+- img
+- text: Women
+- img
+- text: Baby & Kids
+- img
+- text: Home & Furniture
+- img
+- text: Sports, Books & More
+- img
+- link "Flights":
+  - /url: /travel/flights?otracker=nmenu_Flights
+- link "Offer Zone":
+  - /url: /offers-list/top-deals?screen=dynamic&pk=themeViews%3DDT-OMU-A2%3ADT-OMU~widgetType%3DdealCard~contentType%3Dneo&otracker=nmenu_offer-zone
+- text: Filters CATEGORIES
+- img
+- link "Computers":
+  - /url: /computers/pr?sid=6bo&q=Laptop&otracker=categorytree
+- img
+- link "Laptops":
+  - /url: /laptops/pr?sid=6bo,b5g&q=Laptop&otracker=categorytree
+- text: Brand
+- img
+- text: Processor
+- img
+- img
+- textbox "Search Processor"
+- text: Genio 720 (MT8391) M1 Max M1 Pro M3 Max M4 M4 Max 62 MORE RAM Capacity
+- img
+- text: SSD Capacity
+- img
+- text: Screen Size
+- img
+- text: Processor Generation
+- img
+- text: Type
+- img
+- text: Graphic Processor Name
+- img
+- text: Processor Brand
+- img
+- text: Operating System
+- img
+- text: Price . . . . . . .
+- combobox:
+  - option "Min" [selected]
+  - option "₹20000"
+  - option "₹40000"
+  - option "₹50000"
+  - option "₹60000"
+  - option "₹75000"
+- text: to
+- combobox:
+  - option "₹20000"
+  - option "₹40000"
+  - option "₹50000"
+  - option "₹60000"
+  - option "₹75000"
+  - option "₹75000+" [selected]
+- text: Features
+- img
+- text: Storage Type
+- img
+- text: RAM Capacity
+- img
+- text: Dedicated Graphics Memory
+- img
+- text: Weight
+- img
+- text: Usage
+- img
+- text: Customer Ratings
+- img
+- text: 4★ & above 3★ & above 2★ & above 1★ & above Ram Type
+- img
+- text: Discount
+- img
+- text: Usage
+- img
+- img
+- text: "? Touch Screen"
+- img
+- text: Graphics Memory Type
+- img
+- text: Offers
+- img
+- text: Buy More, Save More Special Price Country Of Origin
+- img
+- text: Hard Disk Capacity
+- img
+- text: New Arrivals
+- img
+- text: GST Invoice Available
+- img
+- text: Availability
+- img
+- link "Need help? Help me decide Buying Guide":
+  - /url: /buying-guide/laptops?sid=6bo,b5g&otracker=bg_from_browse_lhs
+  - text: Need help? Help me decide
+  - img
+  - img "Buying Guide"
+- link "Home":
+  - /url: /
+- img
+- link "Computers":
+  - /url: /computers/pr?sid=6bo&marketplace=FLIPKART
+- img
+- link "Laptops":
+  - /url: /laptops/pr?sid=6bo,b5g&marketplace=FLIPKART
+- paragraph:
+  - text: To support daily computing tasks in a seamless manner, you can look for good brands of laptops. You can find these with a Windows operating system. They are equipped with different storage capacities which influence overall performance. You can find these with optimal screen dimensions and resolutions for a comfortable experience of browsing or watching movies. Importantly, you must check the processor that determines the processing speed and ease of multitasking. Explore the virtual
+  - link "laptop store":
+    - /url: /laptops-store
+  - text: to check out the collections of
+  - link "ASUS":
+    - /url: /laptops/asus~brand/pr?sid=6bo,b5g
+  - text: ","
+  - link "Acer":
+    - /url: /laptops/acer~brand/pr?sid=6bo,b5g
+  - text: ","
+  - link "CHUWI":
+    - /url: /laptops/chuwi~brand/pr?sid=6bo,b5g
+  - text: ","
+  - link "HP":
+    - /url: /laptops/hp~brand/pr?sid=6bo,b5g
+  - text: ", and"
+  - link "Samsung":
+    - /url: /laptops/samsung~brand/pr?sid=6bo,b5g
+  - text: . Look for devices with ergonomic keyboards with backlit designs and get the convenience of an easy typing experience. To have enhanced performance and improved connectivity, you can look for premium laptops with built-in apps. Apart from these, you can check the laptops’ prices and other details in their respective product descriptions. You can apply filters to narrow down the options and optimise your search for quality laptops. So, explore good brands of laptops, add your selected one to the cart, and opt for hassle-free delivery at home. With online shopping, you can also have the availability of multiple payment methods. As a result, you can select the suitable one to complete the transaction in a safe and secure manner. This information updated on 07-Dec-26
+- paragraph:
+  - text: "Also Check:"
+  - link "Dell Latitude Laptops":
+    - /url: /q/dell-latitude-laptops
+  - text: ","
+  - link "Dell Latitude e7440":
+    - /url: /q/dell-latitude-e7440
+  - text: ","
+  - link "Lenovo PC":
+    - /url: /computers/desktop-pcs/all-in-one-pcs/lenovo~brand/pr?sid=6bo,nl4,igk
+- text: Showing 1 – 24 of 1,351 results for "Laptop" Sort By Relevance Popularity Price -- Low to High Price -- High to Low Newest First
+- link "HP Chromebook (TouchScreen) MediaTek Kompanio 540 - (4 GB/128 GB SSD/Chrome OS) Chromebook 14a-nm0006M... Add to Compare HP Chromebook (TouchScreen) MediaTek Kompanio 540 - (4 GB/128 GB SSD/Chrome OS) Chromebook 14a-nm0006M... 3.8 453 Ratings & 53 Reviews • MediaTek MediaTek Kompanio 540 Processor • 4 GB LPDDR5 RAM • Chrome Operating System • 128 GB SSD • 35.56 cm (14 inch) Touchscreen Display • 1 Year Onsite Service ₹23,990 ₹63,768 62% off Upto ₹19,000 Off on Exchange Bank Offer":
+  - /url: /hp-chromebook-touchscreen-mediatek-kompanio-540-4-gb-128-gb-ssd-chrome-os-14a-nm0006mu/p/itm65d2dcd4929ef?pid=COMHMXAHWDXHHDB2&lid=LSTCOMHMXAHWDXHHDB2LODFAG&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_1&otracker=search&fm=organic&iid=en_PMSH6fH97alJyeotIzIKJ5CqLQAHHztj7feQyBassHn1EBF3g-efnTKkUCX6tLOWjvRZk8ADX2kMmGiRucgYTkBhCFzAWiHgyQKV_EiuiCJb0htjyh8T669WtFjbGDZ9&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "HP Chromebook (TouchScreen) MediaTek Kompanio 540 - (4 GB/128 GB SSD/Chrome OS) Chromebook 14a-nm0006M..."
+  - text: Add to Compare
+  - img
+  - img
+  - text: HP Chromebook (TouchScreen) MediaTek Kompanio 540 - (4 GB/128 GB SSD/Chrome OS) Chromebook 14a-nm0006M... 3.8
+  - img
+  - text: 453 Ratings & 53 Reviews
+  - list:
+    - listitem: • MediaTek MediaTek Kompanio 540 Processor
+    - listitem: • 4 GB LPDDR5 RAM
+    - listitem: • Chrome Operating System
+    - listitem: • 128 GB SSD
+    - listitem: • 35.56 cm (14 inch) Touchscreen Display
+    - listitem: • 1 Year Onsite Service
+  - text: ₹23,990 ₹63,768 62% off Upto ₹19,000 Off on Exchange Bank Offer
+- link "ASUS Chromebook CX15 Intel Celeron Dual Core N50 - (4 GB/64 GB EMMC Storage/Chrome OS) CX1505CTA-S7025... Add to Compare ASUS Chromebook CX15 Intel Celeron Dual Core N50 - (4 GB/64 GB EMMC Storage/Chrome OS) CX1505CTA-S7025... 4.1 398 Ratings & 61 Reviews • Intel Celeron Dual Core Processor • 4 GB LPDDR5 RAM • Chrome Operating System • 39.62 cm (15.6 inch) Display • MyASUS • 1 Year Onsite Warranty ₹22,990 ₹24,990 8% off Only 1 left Upto ₹19,725 Off on Exchange":
+  - /url: /asus-chromebook-cx15-intel-celeron-dual-core-n50-4-gb-64-gb-emmc-storage-chrome-os-cx1505cta-s70256-laptop/p/itm987fe58d63593?pid=COMHKQA3FFDKKNHZ&lid=LSTCOMHKQA3FFDKKNHZT4TS4R&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_2&otracker=search&fm=organic&iid=en_PMSH6fH97alJyeotIzIKJ5CqLQAHHztj7feQyBassHnVdx_O8T_6LQH12ql6gJWhxPGI8P-ugH_cPLlBLCCoL0sgvLuXPE58jlvpWBQBjhyAmPs4-oGXa_MMTWGJSZ0H&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "ASUS Chromebook CX15 Intel Celeron Dual Core N50 - (4 GB/64 GB EMMC Storage/Chrome OS) CX1505CTA-S7025..."
+  - text: Add to Compare
+  - img
+  - img
+  - text: ASUS Chromebook CX15 Intel Celeron Dual Core N50 - (4 GB/64 GB EMMC Storage/Chrome OS) CX1505CTA-S7025... 4.1
+  - img
+  - text: 398 Ratings & 61 Reviews
+  - list:
+    - listitem: • Intel Celeron Dual Core Processor
+    - listitem: • 4 GB LPDDR5 RAM
+    - listitem: • Chrome Operating System
+    - listitem: • 39.62 cm (15.6 inch) Display
+    - listitem: • MyASUS
+    - listitem: • 1 Year Onsite Warranty
+  - text: ₹22,990 ₹24,990 8% off
+  - img
+  - text: Only 1 left Upto ₹19,725 Off on Exchange
+- link "HP 15 (i5 14th Gen) Intel Core 5 120U - (24 GB/512 GB SSD/Windows 11 Home) 15-fd0262TU Thin and Light ... Add to Compare HP 15 (i5 14th Gen) Intel Core 5 120U - (24 GB/512 GB SSD/Windows 11 Home) 15-fd0262TU Thin and Light ... 4.1 1,334 Ratings & 88 Reviews • Intel Core 5 Processor • 24 GB DDR5 RAM • Windows 11 Home Operating System • 512 GB SSD • 39.62 cm (15.6 inch) Display • Microsoft Office Home 2024 (Lifetime Validity ) + Microsoft 365(1-Year Validity) • 1 Year Onsite Service ₹84,004 ₹1,32,489 36% off Only few left Bank Offer":
+  - /url: /hp-15-i5-14th-gen-intel-core-5-120u-24-gb-512-gb-ssd-windows-11-home-15-fd0262tu-thin-light-laptop/p/itm027a3317f4ff9?pid=COMHM94A7PHVCQT7&lid=LSTCOMHM94A7PHVCQT7BJUTZZ&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&spotlightTagId=default_BestsellerId_6bo%2Fb5g&srno=s_1_3&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMHM94A7PHVCQT7.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "HP 15 (i5 14th Gen) Intel Core 5 120U - (24 GB/512 GB SSD/Windows 11 Home) 15-fd0262TU Thin and Light ..."
+  - text: Add to Compare
+  - img
+  - text: HP 15 (i5 14th Gen) Intel Core 5 120U - (24 GB/512 GB SSD/Windows 11 Home) 15-fd0262TU Thin and Light ... 4.1
+  - img
+  - text: 1,334 Ratings & 88 Reviews
+  - list:
+    - listitem: • Intel Core 5 Processor
+    - listitem: • 24 GB DDR5 RAM
+    - listitem: • Windows 11 Home Operating System
+    - listitem: • 512 GB SSD
+    - listitem: • 39.62 cm (15.6 inch) Display
+    - listitem: • Microsoft Office Home 2024 (Lifetime Validity ) + Microsoft 365(1-Year Validity)
+    - listitem: • 1 Year Onsite Service
+  - text: ₹84,004 ₹1,32,489 36% off
+  - img
+  - text: Only few left Bank Offer
+- link "Lenovo 100e Chromebook Gen 4 MediaTek Kompanio 520 - (4 GB/32 GB EMMC Storage/Chrome OS) 100e Chromebo... Add to Compare Lenovo 100e Chromebook Gen 4 MediaTek Kompanio 520 - (4 GB/32 GB EMMC Storage/Chrome OS) 100e Chromebo... 4 4,123 Ratings & 446 Reviews • MediaTek Kompanio 520 Processor • 4 GB LPDDR4X RAM • Chrome Operating System • 29.46 cm (11.6 Inch) Display • 1 Year Carry-in Warranty ₹14,990 ₹21,543 30% off":
+  - /url: /lenovo-100e-chromebook-gen-4-mediatek-kompanio-520-4-gb-32-gb-emmc-storage-chrome-os/p/itm041aea27f1885?pid=COMHA9FK8YXVUUWA&lid=LSTCOMHA9FK8YXVUUWAAREQMZ&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_4&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMHA9FK8YXVUUWA.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Lenovo 100e Chromebook Gen 4 MediaTek Kompanio 520 - (4 GB/32 GB EMMC Storage/Chrome OS) 100e Chromebo..."
+  - text: Add to Compare
+  - img
+  - text: Lenovo 100e Chromebook Gen 4 MediaTek Kompanio 520 - (4 GB/32 GB EMMC Storage/Chrome OS) 100e Chromebo... 4
+  - img
+  - text: 4,123 Ratings & 446 Reviews
+  - list:
+    - listitem: • MediaTek Kompanio 520 Processor
+    - listitem: • 4 GB LPDDR4X RAM
+    - listitem: • Chrome Operating System
+    - listitem: • 29.46 cm (11.6 Inch) Display
+    - listitem: • 1 Year Carry-in Warranty
+  - text: ₹14,990 ₹21,543 30% off
+  - img
+- link "Jio - JioBook 11 (JioOS) with Lifetime Office, MediaTek MT8788 - (4 GB/64 GB EMMC Storage/Android 11) ... Add to Compare Jio - JioBook 11 (JioOS) with Lifetime Office, MediaTek MT8788 - (4 GB/64 GB EMMC Storage/Android 11) ... 3.6 87 Ratings & 9 Reviews • MediaTek MT8788 Processor • 4 GB LPDDR4 RAM • 64 bit Android Operating System • 29.46 cm (11.6 Inch) Display • SoftMaker Office 2024 Productivity Suite, QuickHeal Antivirus (1 year Subscritpion), JioSphere Browser • 1 year for device & 6 month for box accessories from date of purchase ₹16,231 ₹25,000 35% off Only 2 left Bank Offer":
+  - /url: /jio-jiobook-11-jioos-lifetime-office-mediatek-mt8788-4-gb-64-gb-emmc-storage-android-11-nb1112mmblu-thin-light-laptop-inbuilt-4g-lte/p/itm5e242fe9ed52d?pid=COMH6DGFMGKZ2SDS&lid=LSTCOMH6DGFMGKZ2SDSVMQVNQ&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_5&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMH6DGFMGKZ2SDS.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Jio - JioBook 11 (JioOS) with Lifetime Office, MediaTek MT8788 - (4 GB/64 GB EMMC Storage/Android 11) ..."
+  - text: Add to Compare
+  - img
+  - text: Jio - JioBook 11 (JioOS) with Lifetime Office, MediaTek MT8788 - (4 GB/64 GB EMMC Storage/Android 11) ... 3.6
+  - img
+  - text: 87 Ratings & 9 Reviews
+  - list:
+    - listitem: • MediaTek MT8788 Processor
+    - listitem: • 4 GB LPDDR4 RAM
+    - listitem: • 64 bit Android Operating System
+    - listitem: • 29.46 cm (11.6 Inch) Display
+    - listitem: • SoftMaker Office 2024 Productivity Suite, QuickHeal Antivirus (1 year Subscritpion), JioSphere Browser
+    - listitem: • 1 year for device & 6 month for box accessories from date of purchase
+  - text: ₹16,231 ₹25,000 35% off Only 2 left Bank Offer
+- link "Lenovo 100e Chromebook Gen 4 MediaTek Kompanio 520 - (4 GB/32 GB EMMC Storage/Chrome OS) 100e Chromebo... Add to Compare Lenovo 100e Chromebook Gen 4 MediaTek Kompanio 520 - (4 GB/32 GB EMMC Storage/Chrome OS) 100e Chromebo... 4 4,123 Ratings & 446 Reviews • MediaTek Kompanio 520 Processor • 4 GB LPDDR4X RAM • Chrome Operating System • 29.46 cm (11.6 Inch) Display • 1 Year Carry-in Warranty ₹14,990 ₹21,543 30% off Value 365 Only 1 left":
+  - /url: /lenovo-100e-chromebook-gen-4-mediatek-kompanio-520-4-gb-32-gb-emmc-storage-chrome-os/p/itm041aea27f1885?pid=COMHA9FK8YXVUUWA&lid=LSTCOMHA9FK8YXVUUWAAREQMZ&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_6&otracker=search&fm=organic&iid=en_PMSH6fH97alJyeotIzIKJ5CqLQAHHztj7feQyBassHluqI9K0Ttve9UL3UJ3_Ser93jOnd0iPDLZgWgWefYO7Uy9VFrg2S3J24gQo5fFXTpGjBNsF6sVfMoc4RMKvaJe&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Lenovo 100e Chromebook Gen 4 MediaTek Kompanio 520 - (4 GB/32 GB EMMC Storage/Chrome OS) 100e Chromebo..."
+  - text: Add to Compare
+  - img
+  - img
+  - text: Lenovo 100e Chromebook Gen 4 MediaTek Kompanio 520 - (4 GB/32 GB EMMC Storage/Chrome OS) 100e Chromebo... 4
+  - img
+  - text: 4,123 Ratings & 446 Reviews
+  - list:
+    - listitem: • MediaTek Kompanio 520 Processor
+    - listitem: • 4 GB LPDDR4X RAM
+    - listitem: • Chrome Operating System
+    - listitem: • 29.46 cm (11.6 Inch) Display
+    - listitem: • 1 Year Carry-in Warranty
+  - text: ₹14,990 ₹21,543 30% off
+  - img
+  - text: Value 365 Only 1 left
+- link "Thomson NEO TOUCH Series Intel Celeron Dual Core N4020 - (8 GB/256 GB SSD/Windows 11 Home) IN-P14C Thi... Add to Compare Thomson NEO TOUCH Series Intel Celeron Dual Core N4020 - (8 GB/256 GB SSD/Windows 11 Home) IN-P14C Thi... • Intel Celeron Dual Core Processor • 8 GB LPDDR4 RAM • Windows 11 Operating System • 256 GB SSD • 35.81 cm (14.1 Inch) Display • 1 Year Onsite warranty ₹26,591 ₹33,990 21% off Only 1 left Bank Offer":
+  - /url: /thomson-neo-touch-series-intel-celeron-dual-core-n4020-8-gb-256-gb-ssd-windows-11-home-in-p14c-thin-light-laptop/p/itmbe95c28340fcf?pid=COMGXXF24FRYZDZJ&lid=LSTCOMGXXF24FRYZDZJBGTR98&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_7&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMGXXF24FRYZDZJ.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Thomson NEO TOUCH Series Intel Celeron Dual Core N4020 - (8 GB/256 GB SSD/Windows 11 Home) IN-P14C Thi..."
+  - text: Add to Compare
+  - img
+  - text: Thomson NEO TOUCH Series Intel Celeron Dual Core N4020 - (8 GB/256 GB SSD/Windows 11 Home) IN-P14C Thi...
+  - list:
+    - listitem: • Intel Celeron Dual Core Processor
+    - listitem: • 8 GB LPDDR4 RAM
+    - listitem: • Windows 11 Operating System
+    - listitem: • 256 GB SSD
+    - listitem: • 35.81 cm (14.1 Inch) Display
+    - listitem: • 1 Year Onsite warranty
+  - text: ₹26,591 ₹33,990 21% off Only 1 left Bank Offer
+- link "HP HP 15 Intel Core 3 100U - (8 GB/512 GB SSD/Windows 11 Home) FD1299TU/15-fd1652TU Thin and Light Lap... Add to Compare HP HP 15 Intel Core 3 100U - (8 GB/512 GB SSD/Windows 11 Home) FD1299TU/15-fd1652TU Thin and Light Lap... 4.2 1,714 Ratings & 161 Reviews • Intel Core 3 Processor • 8 GB DDR4 RAM • Windows 11 Home Operating System • 512 GB SSD • 39.62 cm (15.6 inch) Display • 1 Year Onsite Service ₹54,999 ₹1,02,077 46% off Bank Offer":
+  - /url: /hp-15-intel-core-3-100u-8-gb-512-gb-ssd-windows-11-home-fd1299tu-15-fd1652tu-thin-light-laptop/p/itm8cc9e4ab02ce6?pid=COMHTY8DERG4WHTH&lid=LSTCOMHTY8DERG4WHTHELQMXO&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_8&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMHTY8DERG4WHTH.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "HP HP 15 Intel Core 3 100U - (8 GB/512 GB SSD/Windows 11 Home) FD1299TU/15-fd1652TU Thin and Light Lap..."
+  - text: Add to Compare
+  - img
+  - text: HP HP 15 Intel Core 3 100U - (8 GB/512 GB SSD/Windows 11 Home) FD1299TU/15-fd1652TU Thin and Light Lap... 4.2
+  - img
+  - text: 1,714 Ratings & 161 Reviews
+  - list:
+    - listitem: • Intel Core 3 Processor
+    - listitem: • 8 GB DDR4 RAM
+    - listitem: • Windows 11 Home Operating System
+    - listitem: • 512 GB SSD
+    - listitem: • 39.62 cm (15.6 inch) Display
+    - listitem: • 1 Year Onsite Service
+  - text: ₹54,999 ₹1,02,077 46% off Bank Offer
+- link "Acer Aspire 3 Intel Celeron Dual Core - (8 GB/256 GB SSD/Windows 11 Home) A311-45 Thin and Light Lapto... Add to Compare Acer Aspire 3 Intel Celeron Dual Core - (8 GB/256 GB SSD/Windows 11 Home) A311-45 Thin and Light Lapto... 3.7 7,907 Ratings & 850 Reviews • Intel Celeron Dual Core Processor • 8 GB DDR4 RAM • 64 bit Windows 11 Home Operating System • 256 GB SSD • 29.46 cm (11.6 Inch) Display • 1 Year Warranty ₹31,737 ₹41,990 24% off Only 4 left Bank Offer":
+  - /url: /acer-aspire-3-intel-celeron-dual-core-8-gb-256-gb-ssd-windows-11-home-a311-45-thin-light-laptop/p/itmad38595c5a902?pid=COMH7NCZ8BARKXFF&lid=LSTCOMH7NCZ8BARKXFF89JXBZ&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_9&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMH7NCZ8BARKXFF.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Acer Aspire 3 Intel Celeron Dual Core - (8 GB/256 GB SSD/Windows 11 Home) A311-45 Thin and Light Lapto..."
+  - text: Add to Compare
+  - img
+  - text: Acer Aspire 3 Intel Celeron Dual Core - (8 GB/256 GB SSD/Windows 11 Home) A311-45 Thin and Light Lapto... 3.7
+  - img
+  - text: 7,907 Ratings & 850 Reviews
+  - list:
+    - listitem: • Intel Celeron Dual Core Processor
+    - listitem: • 8 GB DDR4 RAM
+    - listitem: • 64 bit Windows 11 Home Operating System
+    - listitem: • 256 GB SSD
+    - listitem: • 29.46 cm (11.6 Inch) Display
+    - listitem: • 1 Year Warranty
+  - text: ₹31,737 ₹41,990 24% off Only 4 left Bank Offer
+- link "Neopticon BrowseBook Intel Celeron Dual Core N4020 - (8 GB/256 GB SSD/Windows 11 Home) BBN40825615 Lap... Add to Compare Neopticon BrowseBook Intel Celeron Dual Core N4020 - (8 GB/256 GB SSD/Windows 11 Home) BBN40825615 Lap... 3.5 236 Ratings & 35 Reviews • Intel Celeron Dual Core Processor • 8 GB LPDDR4 RAM • 64 bit Windows 11 Home Operating System • 256 GB SSD • 39.62 cm (15.6 Inch) Display • Operating System Software • Neopticon laptops come with a 1-year warranty from the date of invoice, covering manufacturing defects under normal usage. The warranty does not cover damages caused by misuse, unauthorized repairs, electrical surges, software issues, data loss, cosmetic damage, or consumables like batteries and fuses. A valid sales invoice is mandatory for all claims. For support, contact support@neopticon.com or +91 9606993374. ₹27,335 ₹29,990 8% off Only 1 left Bank Offer":
+  - /url: /neopticon-browsebook-intel-celeron-dual-core-n4020-8-gb-256-gb-ssd-windows-11-home-bbn40825615-laptop/p/itm840a5aeaffdf7?pid=COMHD8BGDMCQFMKC&lid=LSTCOMHD8BGDMCQFMKCJQDSMV&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_10&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMHD8BGDMCQFMKC.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Neopticon BrowseBook Intel Celeron Dual Core N4020 - (8 GB/256 GB SSD/Windows 11 Home) BBN40825615 Lap..."
+  - text: Add to Compare
+  - img
+  - text: Neopticon BrowseBook Intel Celeron Dual Core N4020 - (8 GB/256 GB SSD/Windows 11 Home) BBN40825615 Lap... 3.5
+  - img
+  - text: 236 Ratings & 35 Reviews
+  - list:
+    - listitem: • Intel Celeron Dual Core Processor
+    - listitem: • 8 GB LPDDR4 RAM
+    - listitem: • 64 bit Windows 11 Home Operating System
+    - listitem: • 256 GB SSD
+    - listitem: • 39.62 cm (15.6 Inch) Display
+    - listitem: • Operating System Software
+    - listitem: • Neopticon laptops come with a 1-year warranty from the date of invoice, covering manufacturing defects under normal usage. The warranty does not cover damages caused by misuse, unauthorized repairs, electrical surges, software issues, data loss, cosmetic damage, or consumables like batteries and fuses. A valid sales invoice is mandatory for all claims. For support, contact support@neopticon.com or +91 9606993374.
+  - text: ₹27,335 ₹29,990 8% off Only 1 left Bank Offer
+- link "ASUS Chromebook CX14 Intel Celeron Dual Core N50 - (4 GB/64 GB EMMC Storage/Chrome OS) CX1405CTA-S6062... Add to Compare ASUS Chromebook CX14 Intel Celeron Dual Core N50 - (4 GB/64 GB EMMC Storage/Chrome OS) CX1405CTA-S6062... 3.9 1,164 Ratings & 140 Reviews • Intel Celeron Dual Core Processor • 4 GB LPDDR5 RAM • Chrome Operating System • 35.56 cm (14 inch) Display • MyASUS • 1 Year Onsite Warranty ₹22,990 ₹39,990 42% off Upto ₹19,725 Off on Exchange Bank Offer":
+  - /url: /asus-chromebook-cx14-intel-celeron-dual-core-n50-4-gb-64-gb-emmc-storage-chrome-os-cx1405cta-s60620-laptop/p/itm5a14f3731bf15?pid=COMHKQA3R42GHHJF&lid=LSTCOMHKQA3R42GHHJF7ASEFY&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_11&otracker=search&fm=organic&iid=en_PMSH6fH97alJyeotIzIKJ5CqLQAHHztj7feQyBassHmFjZkOvNTSYOXogISd2QmTpGazK_GDGc3ANB1q-63Pkyf9I1A593ryTcgvzKv4STjG6u8Z2v3FJoNIBOLKnMaf&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "ASUS Chromebook CX14 Intel Celeron Dual Core N50 - (4 GB/64 GB EMMC Storage/Chrome OS) CX1405CTA-S6062..."
+  - text: Add to Compare
+  - img
+  - img
+  - text: ASUS Chromebook CX14 Intel Celeron Dual Core N50 - (4 GB/64 GB EMMC Storage/Chrome OS) CX1405CTA-S6062... 3.9
+  - img
+  - text: 1,164 Ratings & 140 Reviews
+  - list:
+    - listitem: • Intel Celeron Dual Core Processor
+    - listitem: • 4 GB LPDDR5 RAM
+    - listitem: • Chrome Operating System
+    - listitem: • 35.56 cm (14 inch) Display
+    - listitem: • MyASUS
+    - listitem: • 1 Year Onsite Warranty
+  - text: ₹22,990 ₹39,990 42% off Upto ₹19,725 Off on Exchange Bank Offer
+- link "Lenovo Chromebook MediaTek Kompanio 520 - (4 GB/128 GB EMMC Storage/Chrome OS) 14M868 Chromebook Add to Compare Lenovo Chromebook MediaTek Kompanio 520 - (4 GB/128 GB EMMC Storage/Chrome OS) 14M868 Chromebook 3.9 4,191 Ratings & 438 Reviews • MediaTek Kompanio 520 Processor • 4 GB LPDDR4X RAM • Chrome Operating System • 35.56 cm (14 Inch) Display • 1 Year Carry-in Warranty ₹20,990 ₹33,572 37% off Top Discount of the Sale Upto ₹17,975 Off on Exchange":
+  - /url: /lenovo-chromebook-mediatek-kompanio-520-4-gb-128-gb-emmc-storage-chrome-os-14m868/p/itm4dc67999fe3de?pid=COMGSYYSHRSUEGMG&lid=LSTCOMGSYYSHRSUEGMGDYLFD3&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_12&otracker=search&fm=organic&iid=en_PMSH6fH97alJyeotIzIKJ5CqLQAHHztj7feQyBassHl-b4uQa9UUZbORac62_waUWK5889AixFsUBY-Ug1deBnSxLtwjIro19EbiGFD9NF9GjBNsF6sVfMoc4RMKvaJe&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Lenovo Chromebook MediaTek Kompanio 520 - (4 GB/128 GB EMMC Storage/Chrome OS) 14M868 Chromebook"
+  - text: Add to Compare
+  - img
+  - img
+  - text: Lenovo Chromebook MediaTek Kompanio 520 - (4 GB/128 GB EMMC Storage/Chrome OS) 14M868 Chromebook 3.9
+  - img
+  - text: 4,191 Ratings & 438 Reviews
+  - list:
+    - listitem: • MediaTek Kompanio 520 Processor
+    - listitem: • 4 GB LPDDR4X RAM
+    - listitem: • Chrome Operating System
+    - listitem: • 35.56 cm (14 Inch) Display
+    - listitem: • 1 Year Carry-in Warranty
+  - text: ₹20,990 ₹33,572 37% off
+  - img
+  - text: Top Discount of the Sale Upto ₹17,975 Off on Exchange
+- link "Primebook 2 Max (2026) in-Built AI MediaTek Helio G99 (MT8781) - (8 GB/256 GB/Android 15) PBG9915256#4... Add to Compare Primebook 2 Max (2026) in-Built AI MediaTek Helio G99 (MT8781) - (8 GB/256 GB/Android 15) PBG9915256#4... 4.3 2,292 Ratings & 801 Reviews • MediaTek Helio G99 (MT8781) Processor • 8 GB LPDDR4X RAM • 64 bit Android Operating System • 39.62 cm (15.6 Inch) Display • 1 Year Onsite Warranty ₹32,990 ₹49,990 34% off Upto ₹25,900 Off on Exchange Bank Offer":
+  - /url: /primebook-2-max-2026-in-built-ai-mediatek-helio-g99-mt8781-8-gb-256-gb-android-15-pbg9915256-4278c-laptop/p/itmf01b454e9ac40?pid=COMHDGD5CQJVZUH7&lid=LSTCOMHDGD5CQJVZUH7QJXU3M&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_13&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMHDGD5CQJVZUH7.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Primebook 2 Max (2026) in-Built AI MediaTek Helio G99 (MT8781) - (8 GB/256 GB/Android 15) PBG9915256#4..."
+  - text: Add to Compare
+  - img
+  - text: Primebook 2 Max (2026) in-Built AI MediaTek Helio G99 (MT8781) - (8 GB/256 GB/Android 15) PBG9915256#4... 4.3
+  - img
+  - text: 2,292 Ratings & 801 Reviews
+  - list:
+    - listitem: • MediaTek Helio G99 (MT8781) Processor
+    - listitem: • 8 GB LPDDR4X RAM
+    - listitem: • 64 bit Android Operating System
+    - listitem: • 39.62 cm (15.6 Inch) Display
+    - listitem: • 1 Year Onsite Warranty
+  - text: ₹32,990 ₹49,990 34% off
+  - img
+  - text: Upto ₹25,900 Off on Exchange Bank Offer
+- link "Acer One 15 AMD Ryzen 3 7th Gen 7320U - (8 GB/512 GB SSD/Windows 11 Home) AO15-41M-G2 Laptop Add to Compare Acer One 15 AMD Ryzen 3 7th Gen 7320U - (8 GB/512 GB SSD/Windows 11 Home) AO15-41M-G2 Laptop • AMD Ryzen 3 Processor (7th Gen) • 8 GB LPDDR5X RAM • 64 bit Windows 11 Operating System • 512 GB SSD • 39.62 cm (15.6 inch) Display • MS OFFICE • 1 Year from Manufacturer ₹44,649 ₹60,990 26% off Bank Offer":
+  - /url: /acer-one-15-amd-ryzen-3-7th-gen-7320u-8-gb-512-gb-ssd-windows-11-home-ao15-41m-g2-laptop/p/itm6a1bbf279dd83?pid=COMHSG5FPWQSGX4Q&lid=LSTCOMHSG5FPWQSGX4QTNMAYX&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&spotlightTagId=default_TrendingId_6bo%2Fb5g&srno=s_1_14&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMHSG5FPWQSGX4Q.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Acer One 15 AMD Ryzen 3 7th Gen 7320U - (8 GB/512 GB SSD/Windows 11 Home) AO15-41M-G2 Laptop"
+  - text: Add to Compare
+  - img
+  - text: Acer One 15 AMD Ryzen 3 7th Gen 7320U - (8 GB/512 GB SSD/Windows 11 Home) AO15-41M-G2 Laptop
+  - list:
+    - listitem: • AMD Ryzen 3 Processor (7th Gen)
+    - listitem: • 8 GB LPDDR5X RAM
+    - listitem: • 64 bit Windows 11 Operating System
+    - listitem: • 512 GB SSD
+    - listitem: • 39.62 cm (15.6 inch) Display
+    - listitem: • MS OFFICE
+    - listitem: • 1 Year from Manufacturer
+  - text: ₹44,649 ₹60,990 26% off Bank Offer
+- link "ASUS TUF Gaming A15 (2026) AMD Ryzen 7 170 - (16 GB/512 GB SSD/Windows 11 Home/4 GB Graphics/NVIDIA Ge... Add to Compare ASUS TUF Gaming A15 (2026) AMD Ryzen 7 170 - (16 GB/512 GB SSD/Windows 11 Home/4 GB Graphics/NVIDIA Ge... 4.4 1,123 Ratings & 96 Reviews • AMD Ryzen 7 Processor • 16 GB DDR5 RAM • Windows 11 Home Operating System • 512 GB SSD • 39.62 cm (15.6 inch) Display • 1-month trial for new Microsoft 365 customers. Credit card required, McAfee 1 year • 1 Year Onsite Service ₹96,978 ₹1,61,990 40% off Only 4 left Bank Offer":
+  - /url: /asus-tuf-gaming-a15-2026-amd-ryzen-7-170-16-gb-512-gb-ssd-windows-11-home-4-graphics-nvidia-geforce-rtx-3050-144-hz-fa506ncq-in080w-laptop/p/itma115637c33b5e?pid=COMHZEEDEP4E92NJ&lid=LSTCOMHZEEDEP4E92NJ86WJM1&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_15&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMHZEEDEP4E92NJ.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "ASUS TUF Gaming A15 (2026) AMD Ryzen 7 170 - (16 GB/512 GB SSD/Windows 11 Home/4 GB Graphics/NVIDIA Ge..."
+  - text: Add to Compare
+  - img
+  - text: ASUS TUF Gaming A15 (2026) AMD Ryzen 7 170 - (16 GB/512 GB SSD/Windows 11 Home/4 GB Graphics/NVIDIA Ge... 4.4
+  - img
+  - text: 1,123 Ratings & 96 Reviews
+  - list:
+    - listitem: • AMD Ryzen 7 Processor
+    - listitem: • 16 GB DDR5 RAM
+    - listitem: • Windows 11 Home Operating System
+    - listitem: • 512 GB SSD
+    - listitem: • 39.62 cm (15.6 inch) Display
+    - listitem: • 1-month trial for new Microsoft 365 customers. Credit card required, McAfee 1 year
+    - listitem: • 1 Year Onsite Service
+  - text: ₹96,978 ₹1,61,990 40% off
+  - img
+  - text: Only 4 left Bank Offer
+- link "Samsung Galaxy Book4 Metal Intel Core i5 13th Gen 1335U - (16 GB/512 GB SSD/Windows 11 Home) NP750XGJ ... Add to Compare Samsung Galaxy Book4 Metal Intel Core i5 13th Gen 1335U - (16 GB/512 GB SSD/Windows 11 Home) NP750XGJ ... 4.4 22,841 Ratings & 2,512 Reviews • Intel Core i5 Processor (13th Gen) • 16 GB LPDDR4X RAM • 64 bit Windows 11 Operating System • 512 GB SSD • 39.62 cm (15.6 Inch) Display • 1 Year Manufacturer Warranty for Laptop and 6 Months for In-Box Accessories ₹77,990 ₹78,189 Only 2 left Upto ₹58,050 Off on Exchange":
+  - /url: /samsung-galaxy-book4-metal-intel-core-i5-13th-gen-1335u-16-gb-512-gb-ssd-windows-11-home-np750xgj-thin-light-laptop/p/itm1df5212efb9fc?pid=COMGZUYDGFJGHZR4&lid=LSTCOMGZUYDGFJGHZR4E0PX0I&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&spotlightTagId=default_BestsellerId_6bo%2Fb5g&srno=s_1_16&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMGZUYDGFJGHZR4.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Samsung Galaxy Book4 Metal Intel Core i5 13th Gen 1335U - (16 GB/512 GB SSD/Windows 11 Home) NP750XGJ ..."
+  - text: Add to Compare
+  - img
+  - text: Samsung Galaxy Book4 Metal Intel Core i5 13th Gen 1335U - (16 GB/512 GB SSD/Windows 11 Home) NP750XGJ ... 4.4
+  - img
+  - text: 22,841 Ratings & 2,512 Reviews
+  - list:
+    - listitem: • Intel Core i5 Processor (13th Gen)
+    - listitem: • 16 GB LPDDR4X RAM
+    - listitem: • 64 bit Windows 11 Operating System
+    - listitem: • 512 GB SSD
+    - listitem: • 39.62 cm (15.6 Inch) Display
+    - listitem: • 1 Year Manufacturer Warranty for Laptop and 6 Months for In-Box Accessories
+  - text: ₹77,990 ₹78,189
+  - img
+  - text: Only 2 left Upto ₹58,050 Off on Exchange
+- link "ASUS Chromebook CX14 Intel Celeron Dual Core N50 - (4 GB/128 GB EMMC Storage/Chrome OS) CX1405CTA-S606... Add to Compare ASUS Chromebook CX14 Intel Celeron Dual Core N50 - (4 GB/128 GB EMMC Storage/Chrome OS) CX1405CTA-S606... 3.9 1,164 Ratings & 140 Reviews • Intel Celeron Dual Core Processor • 4 GB LPDDR5 RAM • Chrome Operating System • 35.56 cm (14 inch) Display • MyASUS • 1 Year Onsite Warranty ₹22,990 ₹44,990 48% off Only 5 left Upto ₹19,725 Off on Exchange":
+  - /url: /asus-chromebook-cx14-intel-celeron-dual-core-n50-4-gb-128-gb-emmc-storage-chrome-os-cx1405cta-s60621-laptop/p/itm4dfd2435ab403?pid=COMHKQA3BGKHBDWF&lid=LSTCOMHKQA3BGKHBDWFCGA1YM&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_17&otracker=search&fm=organic&iid=en_PMSH6fH97alJyeotIzIKJ5CqLQAHHztj7feQyBassHlA9qALoGxz30ZbiE-GduCitMRH3tWxxDGM6u5iph_v_1jTFoh1ZVD7MMamTbO5kdvG6u8Z2v3FJoNIBOLKnMaf&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "ASUS Chromebook CX14 Intel Celeron Dual Core N50 - (4 GB/128 GB EMMC Storage/Chrome OS) CX1405CTA-S606..."
+  - text: Add to Compare
+  - img
+  - img
+  - text: ASUS Chromebook CX14 Intel Celeron Dual Core N50 - (4 GB/128 GB EMMC Storage/Chrome OS) CX1405CTA-S606... 3.9
+  - img
+  - text: 1,164 Ratings & 140 Reviews
+  - list:
+    - listitem: • Intel Celeron Dual Core Processor
+    - listitem: • 4 GB LPDDR5 RAM
+    - listitem: • Chrome Operating System
+    - listitem: • 35.56 cm (14 inch) Display
+    - listitem: • MyASUS
+    - listitem: • 1 Year Onsite Warranty
+  - text: ₹22,990 ₹44,990 48% off Only 5 left Upto ₹19,725 Off on Exchange
+- link "Lenovo Chromebook 11IJL9 Intel Celeron Dual Core N4500 - (4 GB/64 GB EMMC Storage/Chrome OS) Chromeboo... Add to Compare Lenovo Chromebook 11IJL9 Intel Celeron Dual Core N4500 - (4 GB/64 GB EMMC Storage/Chrome OS) Chromeboo... 3.8 655 Ratings & 82 Reviews • Intel Celeron Dual Core Processor • 4 GB LPDDR4X RAM • Chrome Operating System • 29.46 cm (11.6 Inch) Display • 1 Year Onsite Warranty ₹15,490 ₹36,502 57% off Upto ₹11,700 Off on Exchange Bank Offer":
+  - /url: /lenovo-chromebook-11ijl9-intel-celeron-dual-core-n4500-4-gb-64-gb-emmc-storage-chrome-os/p/itmd2a376187074e?pid=COMHCYMG83BGNQHH&lid=LSTCOMHCYMG83BGNQHHUELUAC&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_18&otracker=search&fm=organic&iid=en_PMSH6fH97alJyeotIzIKJ5CqLQAHHztj7feQyBassHnd-PvoLf4kRoabBSiCO83Haj2Im4yqNx4MF7NlYd_PeMaLJ-Ua3p1SfcUkI7n0WHZGjBNsF6sVfMoc4RMKvaJe&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Lenovo Chromebook 11IJL9 Intel Celeron Dual Core N4500 - (4 GB/64 GB EMMC Storage/Chrome OS) Chromeboo..."
+  - text: Add to Compare
+  - img
+  - img
+  - text: Lenovo Chromebook 11IJL9 Intel Celeron Dual Core N4500 - (4 GB/64 GB EMMC Storage/Chrome OS) Chromeboo... 3.8
+  - img
+  - text: 655 Ratings & 82 Reviews
+  - list:
+    - listitem: • Intel Celeron Dual Core Processor
+    - listitem: • 4 GB LPDDR4X RAM
+    - listitem: • Chrome Operating System
+    - listitem: • 29.46 cm (11.6 Inch) Display
+    - listitem: • 1 Year Onsite Warranty
+  - text: ₹15,490 ₹36,502 57% off Upto ₹11,700 Off on Exchange Bank Offer
+- link "Lenovo AMD Ryzen 3 Quad Core 30 - (8 GB/256 GB SSD/Windows 11 Home) IdeaPad Slim 3 15AMN8 Thin and Lig... Add to Compare Lenovo AMD Ryzen 3 Quad Core 30 - (8 GB/256 GB SSD/Windows 11 Home) IdeaPad Slim 3 15AMN8 Thin and Lig... • AMD Ryzen 3 Quad Core Processor • 8 GB LPDDR5 RAM • Windows 11 Home Operating System • 256 GB SSD • 39.62 cm (15.6 inch) Display • Microsoft 365 Basic + Office Home 2024 • 1 Year Onsite Service ₹64,890 ₹89,990 27% off Only few left Bank Offer":
+  - /url: /lenovo-amd-ryzen-3-quad-core-30-8-gb-256-gb-ssd-windows-11-home-ideapad-slim-15amn8-thin-light-laptop/p/itm931e6ea53d77a?pid=COMHSR6FXBDBHT3G&lid=LSTCOMHSR6FXBDBHT3GVTGOLC&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_19&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMHSR6FXBDBHT3G.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Lenovo AMD Ryzen 3 Quad Core 30 - (8 GB/256 GB SSD/Windows 11 Home) IdeaPad Slim 3 15AMN8 Thin and Lig..."
+  - text: Add to Compare
+  - img
+  - text: Lenovo AMD Ryzen 3 Quad Core 30 - (8 GB/256 GB SSD/Windows 11 Home) IdeaPad Slim 3 15AMN8 Thin and Lig...
+  - list:
+    - listitem: • AMD Ryzen 3 Quad Core Processor
+    - listitem: • 8 GB LPDDR5 RAM
+    - listitem: • Windows 11 Home Operating System
+    - listitem: • 256 GB SSD
+    - listitem: • 39.62 cm (15.6 inch) Display
+    - listitem: • Microsoft 365 Basic + Office Home 2024
+    - listitem: • 1 Year Onsite Service
+  - text: ₹64,890 ₹89,990 27% off Only few left Bank Offer
+- link "DELL 15 (Previously Inspiron) (2025) Microsoft Office Home 2024 AMD Ryzen 5 Hexa Core 7530U - (16 GB/5... Add to Compare DELL 15 (Previously Inspiron) (2025) Microsoft Office Home 2024 AMD Ryzen 5 Hexa Core 7530U - (16 GB/5... 4.2 4,029 Ratings & 367 Reviews • AMD Ryzen 5 Hexa Core Processor • 16 GB DDR4 RAM • Windows 11 Operating System • 512 GB SSD • 39.62 cm (15.6 Inch) Display • Microsoft Office Home 2024 | Dell Support Assist • 1 Year Onsite Warranty ₹56,990 ₹58,488 2% off Only 2 left Upto ₹42,100 Off on Exchange":
+  - /url: /dell-15-previously-inspiron-2025-microsoft-office-home-2024-amd-ryzen-5-hexa-core-7530u-16-gb-512-gb-ssd-windows-11-home-3535-15dc15255-thin-light-laptop/p/itm672bf7685863c?pid=COMH8EPFGAZ5HFM3&lid=LSTCOMH8EPFGAZ5HFM3UCBKL5&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_20&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMH8EPFGAZ5HFM3.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "DELL 15 (Previously Inspiron) (2025) Microsoft Office Home 2024 AMD Ryzen 5 Hexa Core 7530U - (16 GB/5..."
+  - text: Add to Compare
+  - img
+  - text: DELL 15 (Previously Inspiron) (2025) Microsoft Office Home 2024 AMD Ryzen 5 Hexa Core 7530U - (16 GB/5... 4.2
+  - img
+  - text: 4,029 Ratings & 367 Reviews
+  - list:
+    - listitem: • AMD Ryzen 5 Hexa Core Processor
+    - listitem: • 16 GB DDR4 RAM
+    - listitem: • Windows 11 Operating System
+    - listitem: • 512 GB SSD
+    - listitem: • 39.62 cm (15.6 Inch) Display
+    - listitem: • Microsoft Office Home 2024 | Dell Support Assist
+    - listitem: • 1 Year Onsite Warranty
+  - text: ₹56,990 ₹58,488 2% off
+  - img
+  - text: Only 2 left Upto ₹42,100 Off on Exchange
+- link "ASUS ExpertBook P1 Intel Core 3 100U - (8 GB/512 GB SSD/Windows 11 Home) P1503CVAYB-S73384WS Thin and ... Add to Compare ASUS ExpertBook P1 Intel Core 3 100U - (8 GB/512 GB SSD/Windows 11 Home) P1503CVAYB-S73384WS Thin and ... 4.4 789 Ratings & 81 Reviews • Intel Core 3 Processor • 8 GB DDR4 RAM • 64 bit Windows 11 Operating System • 512 GB SSD • 39.62 cm (15.6 inch) Display • 1 Year Onsite Service ₹52,999 ₹95,990 44% off Upto ₹39,050 Off on Exchange Bank Offer":
+  - /url: /asus-expertbook-p1-intel-core-3-100u-8-gb-512-gb-ssd-windows-11-home-p1503cvayb-s73384ws-thin-light-laptop/p/itmd6098df77b3b8?pid=COMHQY8BG7AAVSJX&lid=LSTCOMHQY8BG7AAVSJXS2EZ21&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_21&otracker=search&fm=organic&iid=en_PMSH6fH97alJyeotIzIKJ5CqLQAHHztj7feQyBassHlZg1XCCSJtMTWSSSW2zw1HSmCilSMoDLEu8pBHZ3Ugbu-OrD3XgTHXcaKcRM0_bO1TzF9YCYWXnXxH_0ib1aFH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "ASUS ExpertBook P1 Intel Core 3 100U - (8 GB/512 GB SSD/Windows 11 Home) P1503CVAYB-S73384WS Thin and ..."
+  - text: Add to Compare
+  - img
+  - img
+  - text: ASUS ExpertBook P1 Intel Core 3 100U - (8 GB/512 GB SSD/Windows 11 Home) P1503CVAYB-S73384WS Thin and ... 4.4
+  - img
+  - text: 789 Ratings & 81 Reviews
+  - list:
+    - listitem: • Intel Core 3 Processor
+    - listitem: • 8 GB DDR4 RAM
+    - listitem: • 64 bit Windows 11 Operating System
+    - listitem: • 512 GB SSD
+    - listitem: • 39.62 cm (15.6 inch) Display
+    - listitem: • 1 Year Onsite Service
+  - text: ₹52,999 ₹95,990 44% off
+  - img
+  - text: Upto ₹39,050 Off on Exchange Bank Offer
+- link "Lenovo 100e Chromebook Gen 4 MediaTek MediaTek Kompanio 528 - (4 GB/64 GB EMMC Storage/Chrome OS) 100e... Add to Compare Lenovo 100e Chromebook Gen 4 MediaTek MediaTek Kompanio 528 - (4 GB/64 GB EMMC Storage/Chrome OS) 100e... 3.9 1,657 Ratings & 166 Reviews • MediaTek MediaTek Kompanio 528 Processor • 4 GB LPDDR4X RAM • Chrome Operating System • 29.46 cm (11.6 Inch) Display • 1 Year Carry-in Warranty ₹17,990 ₹42,190 57% off Value 365 Upto ₹13,900 Off on Exchange":
+  - /url: /lenovo-100e-chromebook-gen-4-mediatek-kompanio-528-4-gb-64-gb-emmc-storage-chrome-os/p/itm2ea2371d3bde4?pid=COMHA9FKZ7KSC3SZ&lid=LSTCOMHA9FKZ7KSC3SZTEADVB&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_22&otracker=search&fm=organic&iid=en_PMSH6fH97alJyeotIzIKJ5CqLQAHHztj7feQyBassHlSDLD6C2BO-HoVL0iLwlTZ9fxR9KSkJBZR1izVyAKQ4ZqP6NgMknHd5dafzYCYFwNGjBNsF6sVfMoc4RMKvaJe&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Lenovo 100e Chromebook Gen 4 MediaTek MediaTek Kompanio 528 - (4 GB/64 GB EMMC Storage/Chrome OS) 100e..."
+  - text: Add to Compare
+  - img
+  - img
+  - text: Lenovo 100e Chromebook Gen 4 MediaTek MediaTek Kompanio 528 - (4 GB/64 GB EMMC Storage/Chrome OS) 100e... 3.9
+  - img
+  - text: 1,657 Ratings & 166 Reviews
+  - list:
+    - listitem: • MediaTek MediaTek Kompanio 528 Processor
+    - listitem: • 4 GB LPDDR4X RAM
+    - listitem: • Chrome Operating System
+    - listitem: • 29.46 cm (11.6 Inch) Display
+    - listitem: • 1 Year Carry-in Warranty
+  - text: ₹17,990 ₹42,190 57% off
+  - img
+  - text: Value 365 Upto ₹13,900 Off on Exchange
+- link "MOTOROLA Motobook 60 Full Metal WUXGA OLED (i5 14th Gen) Intel Core 5 210H - (16 GB/512 GB SSD/Windows... Add to Compare MOTOROLA Motobook 60 Full Metal WUXGA OLED (i5 14th Gen) Intel Core 5 210H - (16 GB/512 GB SSD/Windows... 4.4 4,962 Ratings & 643 Reviews • Intel Core 5 Processor • 16 GB DDR5 RAM • 64 bit Windows 11 Operating System • 512 GB SSD • 35.56 cm (14 inch) Display • Office Home 2024 • 1 Year Onsite Service ₹69,990 ₹1,35,000 48% off Upto ₹48,400 Off on Exchange Bank Offer":
+  - /url: /motorola-motobook-60-full-metal-wuxga-oled-i5-14th-gen-intel-core-5-210h-16-gb-512-gb-ssd-windows-11-home-14irh10r-thin-light-laptop/p/itm2928b4d532ca8?pid=COMHQ6ZJ2CUUHN3D&lid=LSTCOMHQ6ZJ2CUUHN3DA0V18F&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_23&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMHQ6ZJ2CUUHN3D.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "MOTOROLA Motobook 60 Full Metal WUXGA OLED (i5 14th Gen) Intel Core 5 210H - (16 GB/512 GB SSD/Windows..."
+  - text: Add to Compare
+  - img
+  - text: MOTOROLA Motobook 60 Full Metal WUXGA OLED (i5 14th Gen) Intel Core 5 210H - (16 GB/512 GB SSD/Windows... 4.4
+  - img
+  - text: 4,962 Ratings & 643 Reviews
+  - list:
+    - listitem: • Intel Core 5 Processor
+    - listitem: • 16 GB DDR5 RAM
+    - listitem: • 64 bit Windows 11 Operating System
+    - listitem: • 512 GB SSD
+    - listitem: • 35.56 cm (14 inch) Display
+    - listitem: • Office Home 2024
+    - listitem: • 1 Year Onsite Service
+  - text: ₹69,990 ₹1,35,000 48% off
+  - img
+  - text: Upto ₹48,400 Off on Exchange Bank Offer
+- link "Prittec Intel Celeron Dual Core N4200 - (8 GB/256 GB SSD/Windows 11 Home) N140P01 Laptop Add to Compare Prittec Intel Celeron Dual Core N4200 - (8 GB/256 GB SSD/Windows 11 Home) N140P01 Laptop 3.8 66 Ratings & 12 Reviews • Intel Celeron Dual Core Processor • 8 GB DDR4 RAM • Windows 11 Operating System • 256 GB SSD • 35.56 cm (14 Inch) Display • 1 Year Manufacturer Warranty ₹26,599 ₹30,990 14% off Bank Offer":
+  - /url: /prittec-intel-celeron-dual-core-n4200-8-gb-256-gb-ssd-windows-11-home-n140p01-laptop/p/itm3686054b75fc9?pid=COMHHH84HZWHMYKX&lid=LSTCOMHHH84HZWHMYKXVCNETP&marketplace=FLIPKART&q=Laptop&store=6bo%2Fb5g&srno=s_1_24&otracker=search&fm=organic&iid=5d6fada3-a9da-4ebf-ab63-e38310c5f5b2.COMHHH84HZWHMYKX.SEARCH&ppt=None&ppn=None&ssid=if0ld3211c0000001796644246389&qH=146bdebb324a64d3&ov_redirect=true
+  - img "Prittec Intel Celeron Dual Core N4200 - (8 GB/256 GB SSD/Windows 11 Home) N140P01 Laptop"
+  - text: Add to Compare
+  - img
+  - text: Prittec Intel Celeron Dual Core N4200 - (8 GB/256 GB SSD/Windows 11 Home) N140P01 Laptop 3.8
+  - img
+  - text: 66 Ratings & 12 Reviews
+  - list:
+    - listitem: • Intel Celeron Dual Core Processor
+    - listitem: • 8 GB DDR4 RAM
+    - listitem: • Windows 11 Operating System
+    - listitem: • 256 GB SSD
+    - listitem: • 35.56 cm (14 Inch) Display
+    - listitem: • 1 Year Manufacturer Warranty
+  - text: ₹26,599 ₹30,990 14% off Bank Offer
+- text: Page 1 of 57
+- navigation:
+  - link "1":
+    - /url: /laptops/pr?sid=6bo%2Cb5g&q=Laptop&otracker=categorytree&page=1
+  - link "2":
+    - /url: /laptops/pr?sid=6bo%2Cb5g&q=Laptop&otracker=categorytree&page=2
+  - link "3":
+    - /url: /laptops/pr?sid=6bo%2Cb5g&q=Laptop&otracker=categorytree&page=3
+  - link "4":
+    - /url: /laptops/pr?sid=6bo%2Cb5g&q=Laptop&otracker=categorytree&page=4
+  - link "5":
+    - /url: /laptops/pr?sid=6bo%2Cb5g&q=Laptop&otracker=categorytree&page=5
+  - link "6":
+    - /url: /laptops/pr?sid=6bo%2Cb5g&q=Laptop&otracker=categorytree&page=6
+  - link "7":
+    - /url: /laptops/pr?sid=6bo%2Cb5g&q=Laptop&otracker=categorytree&page=7
+  - link "8":
+    - /url: /laptops/pr?sid=6bo%2Cb5g&q=Laptop&otracker=categorytree&page=8
+  - link "9":
+    - /url: /laptops/pr?sid=6bo%2Cb5g&q=Laptop&otracker=categorytree&page=9
+  - link "10":
+    - /url: /laptops/pr?sid=6bo%2Cb5g&q=Laptop&otracker=categorytree&page=10
+  - link "Next":
+    - /url: /laptops/pr?sid=6bo%2Cb5g&q=Laptop&otracker=categorytree&page=2
+- text: Did you find what you were looking for? Yes No Reviews for Popular Laptops
+- img "ASUS ExpertBook P1 Intel Core 3 100U - (8 GB/512 GB SSD/Windows 11 Home) P1503CVAYB-S73384WS Thin and Light Laptop"
+- link "1. ASUS ExpertBook P1 Intel Co... 4.4 789 Ratings&81 Reviews ₹52,999 44% off":
+  - /url: /asus-expertbook-p1-intel-core-3-100u-8-gb-512-gb-ssd-windows-11-home-p1503cvayb-s73384ws-thin-light-laptop/p/itmd6098df77b3b8?pid=COMHQY8BG7AAVSJX&marketplace=FLIPKART&ov_redirect=true
+  - text: 1. ASUS ExpertBook P1 Intel Co... 4.4
+  - img
+  - text: 789 Ratings&81 Reviews ₹52,999 44% off
+- list:
+  - listitem: Intel Core 3 Processor
+  - listitem: 8 GB DDR4 RAM
+  - listitem: 64 bit Windows 11 Operating System
+- text: Most Helpful Review 5
+- img
+- paragraph: Best in the market!
+- text: Great purchase during BBD sale price. Considering future Laptop price hike this is unbelievable purchase. Perfect for light business purpose work.
+- paragraph: Soumesh Banerjee
+- img
+- paragraph: Certified Buyer
+- paragraph: 1 month ago
+- text: Recent Review 3
+- img
+- paragraph: Fair
+- text: Everything is fine.... But the sound quality is below average
+- paragraph: Akib Al Hassan
+- img
+- paragraph: Certified Buyer
+- paragraph: 3 days ago
+- img "DELL 15 (Previously Inspiron) (2025) Microsoft Office Home 2024 AMD Ryzen 5 Hexa Core 7530U - (16 GB/512 GB SSD/Windows 11 Home) 3535 / 15DC15255 Thin and Light Laptop"
+- link "2. DELL 15 (Previously Inspiro... 4.2 4,029 Ratings&367 Reviews ₹56,990 2% off":
+  - /url: /dell-15-previously-inspiron-2025-microsoft-office-home-2024-amd-ryzen-5-hexa-core-7530u-16-gb-512-gb-ssd-windows-11-home-3535-15dc15255-thin-light-laptop/p/itm672bf7685863c?pid=COMH8EPFGAZ5HFM3&marketplace=FLIPKART&ov_redirect=true
+  - text: 2. DELL 15 (Previously Inspiro... 4.2
+  - img
+  - text: 4,029 Ratings&367 Reviews ₹56,990 2% off
+- list:
+  - listitem: AMD Ryzen 5 Hexa Core Processor
+  - listitem: 16 GB DDR4 RAM
+  - listitem: Windows 11 Operating System
+- text: Most Helpful Review 4
+- img
+- paragraph: Nice
+- text: All Good but power button is slightly off centered
+- paragraph: DEEPIKA JHA
+- img
+- paragraph: Certified Buyer
+- paragraph: Jul, 2025
+- text: Recent Review 4
+- img
+- paragraph: Very Good
+- text: Build quality is okay and color is slightly fading out, laptop heat sink is paced right under display hinge means we can feel the heat when typing.
+- paragraph: Gukaan J
+- img
+- paragraph: Certified Buyer
+- paragraph: 4 days ago
+- img "Lenovo 100e Chromebook Gen 4 MediaTek MediaTek Kompanio 528 - (4 GB/64 GB EMMC Storage/Chrome OS) 100e Chromebook Gen 4 Chromebook"
+- link "3. Lenovo 100e Chromebook Gen ... 3.9 1,657 Ratings&166 Reviews ₹17,990 57% off":
+  - /url: /lenovo-100e-chromebook-gen-4-mediatek-kompanio-528-4-gb-64-gb-emmc-storage-chrome-os/p/itm2ea2371d3bde4?pid=COMHA9FKZ7KSC3SZ&marketplace=FLIPKART&ov_redirect=true
+  - text: 3. Lenovo 100e Chromebook Gen ... 3.9
+  - img
+  - text: 1,657 Ratings&166 Reviews ₹17,990 57% off
+- list:
+  - listitem: MediaTek MediaTek Kompanio 528 Processor
+  - listitem: 4 GB LPDDR4X RAM
+  - listitem: Chrome Operating System
+- text: Most Helpful Review 4
+- img
+- paragraph: Good choice
+- text: It's light compact, but feels little heat, may be while setting up. Let me use more then it will be better understood. Till now no much issue. Battery is great
+- paragraph: Arnab Paul Choudhury
+- img
+- paragraph: Certified Buyer
+- paragraph: May, 2025
+- text: Recent Review 5
+- img
+- paragraph: Good choice
+- text: Love this product 🥰🥰🥰
+- paragraph: Prabhat Sahoo
+- img
+- paragraph: Certified Buyer
+- paragraph: 1 month ago
+- img "Lenovo Chromebook MediaTek Kompanio 520 - (4 GB/128 GB EMMC Storage/Chrome OS) 14M868 Chromebook"
+- link "4. Lenovo Chromebook MediaTek ... 3.9 4,191 Ratings&438 Reviews ₹20,990 37% off":
+  - /url: /lenovo-chromebook-mediatek-kompanio-520-4-gb-128-gb-emmc-storage-chrome-os-14m868/p/itm4dc67999fe3de?pid=COMGSYYSHRSUEGMG&marketplace=FLIPKART&ov_redirect=true
+  - text: 4. Lenovo Chromebook MediaTek ... 3.9
+  - img
+  - text: 4,191 Ratings&438 Reviews ₹20,990 37% off
+- list:
+  - listitem: MediaTek Kompanio 520 Processor
+  - listitem: 4 GB LPDDR4X RAM
+  - listitem: Chrome Operating System
+- text: Most Helpful Review 4
+- img
+- paragraph: Good quality product
+- text: Good product Lenovo Chromebook Battery - 9h YouTube Videos - 4k 2160 60 FPS Camera - HD USB port - 1 Charging port - C type 45 W SD card - yes Microsoft... Read full review
+- paragraph: Flipkart Customer
+- img
+- paragraph: Certified Buyer
+- paragraph: Jul, 2025
+- text: Recent Review 5
+- img
+- paragraph: Best in the market!
+- text: Good product especially for online classes.
+- paragraph: Neha Kumari
+- img
+- paragraph: Certified Buyer
+- paragraph: 5 days ago
+- img "ASUS TUF Gaming A15 (2026) AMD Ryzen 7 170 - (16 GB/512 GB SSD/Windows 11 Home/4 GB Graphics/NVIDIA GeForce RTX 3050/144 Hz) FA506NCQ-IN080W Gaming Laptop"
+- link "5. ASUS TUF Gaming A15 (2026) ... 4.4 1,123 Ratings&96 Reviews ₹96,978 40% off":
+  - /url: /asus-tuf-gaming-a15-2026-amd-ryzen-7-170-16-gb-512-gb-ssd-windows-11-home-4-graphics-nvidia-geforce-rtx-3050-144-hz-fa506ncq-in080w-laptop/p/itma115637c33b5e?pid=COMHZEEDEP4E92NJ&marketplace=FLIPKART&ov_redirect=true
+  - text: 5. ASUS TUF Gaming A15 (2026) ... 4.4
+  - img
+  - text: 1,123 Ratings&96 Reviews ₹96,978 40% off
+- list:
+  - listitem: AMD Ryzen 7 Processor
+  - listitem: 16 GB DDR5 RAM
+  - listitem: Windows 11 Home Operating System
+- text: Most Helpful Review 5
+- img
+- paragraph: Absolute Value Masterclass - True 8-Core Powerhouse!
+- text: I bought this laptop after a lot of research for long-term usage (targeting 7-8 years), and I am extremely happy with my purchase. If you are confused by all... Read full review
+- paragraph: RAJAT Pai
+- img
+- paragraph: Certified Buyer
+- paragraph: 3 months ago
+- text: Recent Review 5
+- img
+- paragraph: Brilliant
+- text: This laptop is really good 💯
+- paragraph: Surendra Kumar Thakur
+- img
+- paragraph: Certified Buyer
+- paragraph: 3 days ago
+- contentinfo:
+  - heading "Laptops Price List" [level=2]
+  - text: Laptops Price
+  - list:
+    - listitem:
+      - link "MOTOROLA Motobook 60 Full Metal WUXGA OLED (i5 14th Gen) Intel Core 5 210H - (16 GB/512 GB SSD/Windows 11 Home) 14IRH10R Thin and Light Laptop":
+        - /url: /motorola-motobook-60-full-metal-wuxga-oled-i5-14th-gen-intel-core-5-210h-16-gb-512-gb-ssd-windows-11-home-14irh10r-thin-light-laptop/p/itm2928b4d532ca8?pid=COMHQ6ZJ2CUUHN3D&lid=LSTCOMHQ6ZJ2CUUHN3DA0V18F&marketplace=FLIPKART
+      - text: Rs. 69990
+    - listitem:
+      - link "Neopticon BrowseBook Intel Celeron Dual Core N4020 - (8 GB/256 GB SSD/Windows 11 Home) BBN40825615 Laptop":
+        - /url: /neopticon-browsebook-intel-celeron-dual-core-n4020-8-gb-256-gb-ssd-windows-11-home-bbn40825615-laptop/p/itm840a5aeaffdf7?pid=COMHD8BGDMCQFMKC&lid=LSTCOMHD8BGDMCQFMKCJQDSMV&marketplace=FLIPKART
+      - text: Rs. 27335
+    - listitem:
+      - link "HP HP 15 Intel Core 3 100U - (8 GB/512 GB SSD/Windows 11 Home) FD1299TU/15-fd1652TU Thin and Light Laptop":
+        - /url: /hp-15-intel-core-3-100u-8-gb-512-gb-ssd-windows-11-home-fd1299tu-15-fd1652tu-thin-light-laptop/p/itm8cc9e4ab02ce6?pid=COMHTY8DERG4WHTH&lid=LSTCOMHTY8DERG4WHTHELQMXO&marketplace=FLIPKART
+      - text: Rs. 54999
+    - listitem:
+      - link "Jio - JioBook 11 (JioOS) with Lifetime Office, MediaTek MT8788 - (4 GB/64 GB EMMC Storage/Android 11) NB1112MMBLU Thin and Light Laptop with inbuilt 4G LTE":
+        - /url: /jio-jiobook-11-jioos-lifetime-office-mediatek-mt8788-4-gb-64-gb-emmc-storage-android-11-nb1112mmblu-thin-light-laptop-inbuilt-4g-lte/p/itm5e242fe9ed52d?pid=COMH6DGFMGKZ2SDS&lid=LSTCOMH6DGFMGKZ2SDSVMQVNQ&marketplace=FLIPKART
+      - text: Rs. 16231
+    - listitem:
+      - link "HP Chromebook (TouchScreen) MediaTek Kompanio 540 - (4 GB/128 GB SSD/Chrome OS) Chromebook 14a-nm0006MU Chromebook":
+        - /url: /hp-chromebook-touchscreen-mediatek-kompanio-540-4-gb-128-gb-ssd-chrome-os-14a-nm0006mu/p/itm65d2dcd4929ef?pid=COMHMXAHWDXHHDB2&lid=LSTCOMHMXAHWDXHHDB2LODFAG&marketplace=FLIPKART
+      - text: Rs. 23990
+    - listitem:
+      - link "Lenovo Chromebook MediaTek Kompanio 520 - (4 GB/128 GB EMMC Storage/Chrome OS) 14M868 Chromebook":
+        - /url: /lenovo-chromebook-mediatek-kompanio-520-4-gb-128-gb-emmc-storage-chrome-os-14m868/p/itm4dc67999fe3de?pid=COMGSYYSHRSUEGMG&lid=LSTCOMGSYYSHRSUEGMGDYLFD3&marketplace=FLIPKART
+      - text: Rs. 20990
+    - listitem:
+      - link "DELL 15 (Previously Inspiron) (2025) Microsoft Office Home 2024 AMD Ryzen 5 Hexa Core 7530U - (16 GB/512 GB SSD/Windows 11 Home) 3535 / 15DC15255 Thin and Light Laptop":
+        - /url: /dell-15-previously-inspiron-2025-microsoft-office-home-2024-amd-ryzen-5-hexa-core-7530u-16-gb-512-gb-ssd-windows-11-home-3535-15dc15255-thin-light-laptop/p/itm672bf7685863c?pid=COMH8EPFGAZ5HFM3&lid=LSTCOMH8EPFGAZ5HFM3UCBKL5&marketplace=FLIPKART
+      - text: Rs. 56990
+    - listitem:
+      - link "Lenovo 100e Chromebook Gen 4 MediaTek Kompanio 520 - (4 GB/32 GB EMMC Storage/Chrome OS) 100e Chromebook Gen 4 Chromebook":
+        - /url: /lenovo-100e-chromebook-gen-4-mediatek-kompanio-520-4-gb-32-gb-emmc-storage-chrome-os/p/itm041aea27f1885?pid=COMHA9FK8YXVUUWA&lid=LSTCOMHA9FK8YXVUUWAAREQMZ&marketplace=FLIPKART
+      - text: Rs. 14990
+    - listitem:
+      - link "ASUS TUF Gaming A15 (2026) AMD Ryzen 7 170 - (16 GB/512 GB SSD/Windows 11 Home/4 GB Graphics/NVIDIA GeForce RTX 3050/144 Hz) FA506NCQ-IN080W Gaming Laptop":
+        - /url: /asus-tuf-gaming-a15-2026-amd-ryzen-7-170-16-gb-512-gb-ssd-windows-11-home-4-graphics-nvidia-geforce-rtx-3050-144-hz-fa506ncq-in080w-laptop/p/itma115637c33b5e?pid=COMHZEEDEP4E92NJ&lid=LSTCOMHZEEDEP4E92NJ86WJM1&marketplace=FLIPKART
+      - text: Rs. 96978
+    - listitem:
+      - link "Prittec Intel Celeron Dual Core N4200 - (8 GB/256 GB SSD/Windows 11 Home) N140P01 Laptop":
+        - /url: /prittec-intel-celeron-dual-core-n4200-8-gb-256-gb-ssd-windows-11-home-n140p01-laptop/p/itm3686054b75fc9?pid=COMHHH84HZWHMYKX&lid=LSTCOMHHH84HZWHMYKXVCNETP&marketplace=FLIPKART
+      - text: Rs. 26599
+  - text: This data was last updated on 2026/12/07
+  - heading "Related Searches" [level=2]
+  - paragraph:
+    - link "Computers":
+      - /url: /computers/pr?sid=6bo
+    - text: "|"
+    - link "Mouse":
+      - /url: /computers/computer-peripherals/keyboards-mouse-accessories/mouse/pr?sid=6bo,tia,8pp,p0w
+    - text: "|"
+    - link "Laptop Bags":
+      - /url: /bags-wallets-belts/bags-backpacks/laptop-bags/pr?sid=reh,4d7,x9i
+    - text: "|"
+    - link "Multi Function Printers":
+      - /url: /computers/computer-peripherals/printers-inks/printers/multi-function-printers/pr?sid=6bo,tia,ffn,t64,mpr
+    - text: "|"
+    - link "Keyboards":
+      - /url: /computers/computer-peripherals/keyboards-mouse-accessories/keyboards/pr?sid=6bo,tia,8pp,wap
+    - text: "|"
+    - link "Keyboard Skins":
+      - /url: /computers/computer-peripherals/keyboards-mouse-accessories/keyboard-skins/pr?sid=6bo,tia,8pp,t68
+    - text: "|"
+    - link "Physical":
+      - /url: /security-software/physical/pr?sid=6bo,5hp,lwb,n3u
+    - text: "|"
+    - link "Digital":
+      - /url: /vas/digital/pr?sid=mcd,zyx
+    - text: "|"
+    - link "Office Tools":
+      - /url: /computers/software/office-tools/pr?sid=6bo,5hp,cqk
+    - text: "|"
+    - link "Single Function Printers":
+      - /url: /computers/computer-peripherals/printers-inks/printers/single-function-printers/pr?sid=6bo,tia,ffn,t64,1pr
+    - text: "|"
+    - link "Mousepads":
+      - /url: /computers/computer-peripherals/keyboards-mouse-accessories/mousepads/pr?sid=6bo,tia,8pp,onl
+    - text: "|"
+    - link "Data Cards":
+      - /url: /computers/network-components/data-cards/pr?sid=6bo,70k,o47
+    - text: "|"
+    - link "Webcams":
+      - /url: /laptop-accessories/webcams/pr?sid=6bo,ai3,r3e
+    - text: "|"
+    - link "Mouse":
+      - /url: /laptop-accessories/mouse/pr?sid=6bo,ai3,2ay
+    - text: "|"
+    - link "Physical":
+      - /url: /computers/software/operating-system/physical/pr?sid=6bo,5hp,w63,n3u
+    - text: "|"
+    - link "Cooling Padscooling Stands":
+      - /url: /laptop-accessories/cooling-padscooling-stands/pr?sid=6bo,ai3,59n
+    - text: "|"
+    - link "True Wireless":
+      - /url: /audio-video/headset/earphones/wireless-earphones/true-wireless/pr?sid=0pm,fcn,821,a7x,2si
+    - text: "|"
+    - link "Wired Earphones":
+      - /url: /audio-video/headset/earphones/wired-earphones/pr?sid=0pm,fcn,821,fof
+    - text: "|"
+    - link "Neckband":
+      - /url: /audio-video/headset/earphones/wireless-earphones/neckband/pr?sid=0pm,fcn,821,a7x,2rv
+    - text: "|"
+    - link "Gaming Accesories":
+      - /url: /gaming-accesories/pr?sid=4rr,km5
+    - text: "|"
+    - link "Wireless Headphones":
+      - /url: /audio-video/headset/headphones/wireless-headphones/pr?sid=0pm,fcn,gc3,ka8
+  - heading "Trending Searches" [level=2]
+  - paragraph:
+    - link "Asus Rog Strix":
+      - /url: /q/asus-rog-strix
+    - text: "|"
+    - link "Asus Eeebook":
+      - /url: /q/asus-eeebook
+    - text: "|"
+    - link "Apple Macbook Air":
+      - /url: /q/apple-macbook-air
+    - text: "|"
+    - link "Acer Aspire":
+      - /url: /q/acer-aspire
+    - text: "|"
+    - link "12th Generation Laptops":
+      - /url: /q/12th-generation-laptops
+    - text: "|"
+    - link "Asus Celeron Dual Core Chrome Os":
+      - /url: /q/asus-celeron-dual-core-chrome-os
+    - text: "|"
+    - link "Acer Predator Laptops":
+      - /url: /q/acer-predator-laptops
+    - text: "|"
+    - link "Acer Aspire Laptops":
+      - /url: /q/acer-aspire-laptops
+    - text: "|"
+    - link "Asus Vivobook":
+      - /url: /q/asus-vivobook
+    - text: "|"
+    - link "Asus Pentium":
+      - /url: /q/asus-pentium
+    - text: "|"
+    - link "Asus Vivobook Laptops":
+      - /url: /q/asus-vivobook-laptops
+    - text: "|"
+    - link "Acer Aspire 3":
+      - /url: /q/acer-aspire-3
+    - text: "|"
+    - link "Acer Predator Helios 300":
+      - /url: /q/acer-predator-helios-300
+    - text: "|"
+    - link "12th Gen Intel Core Laptops":
+      - /url: /q/12th-gen-intel-core-laptops
+    - text: "|"
+    - link "Acer Nitro 5":
+      - /url: /q/acer-nitro-5
+    - text: "|"
+    - link "Acer Aspire 7":
+      - /url: /q/acer-aspire-7
+    - text: "|"
+    - link "Alienware Area 51m":
+      - /url: /q/alienware-area-51m
+    - text: "|"
+    - link "Acer Gateway Laptops":
+      - /url: /q/acer-gateway-laptops
+    - text: "|"
+    - link "Asus Vivobook 14":
+      - /url: /q/asus-vivobook-14
+    - text: "|"
+    - link "Acer Mini Laptop":
+      - /url: /q/acer-mini-laptop
+  - heading "Popular Searches" [level=2]
+  - paragraph:
+    - link "24mc Laptops":
+      - /url: /laptops/24mc~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Acer Laptops":
+      - /url: /laptops/acer~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Alienware Laptops":
+      - /url: /laptops/alienware~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Apple Laptops":
+      - /url: /laptops/apple~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Asus Laptops":
+      - /url: /laptops/asus~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Avita Laptops":
+      - /url: /laptops/avita~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Brother Laptops":
+      - /url: /laptops/brother~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Business Laptop Laptops":
+      - /url: /laptops/business-laptop~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Canon Laptops":
+      - /url: /laptops/canon~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Dell Laptops":
+      - /url: /laptops/dell~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Fujitsu Laptops":
+      - /url: /laptops/fujitsu~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Galaxy Laptops":
+      - /url: /laptops/galaxy~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Hcl Laptops":
+      - /url: /laptops/hcl~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Hp Laptops":
+      - /url: /laptops/hp~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Iball Laptops":
+      - /url: /laptops/iball~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Infinix Laptops":
+      - /url: /laptops/infinix~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Lava Laptops":
+      - /url: /laptops/lava~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Lenovo Laptops":
+      - /url: /laptops/lenovo~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Lg Laptops":
+      - /url: /laptops/lg~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Macbook Laptops":
+      - /url: /laptops/macbook~brand/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Amazing Prices on Laptops":
+      - /url: /laptops/~amazing-prices-on-laptops/pr?sid=6bo,b5g
+    - text: "|"
+    - link "Best Dell I3 Laptops":
+      - /url: /laptops/~best-dell-i3-laptops/pr?sid=6bo,b5g
+  - heading "Find the Perfect Laptop for Your Needs" [level=1]
+  - paragraph: When buying laptops online, going for a good brand of laptops is crucial, as these devices are an essential part of everyday life. They can help you with a wide range of tasks, from professional work to leisure activities like watching movies. Laptops have evolved over time and have become more powerful, while also getting aesthetic overhauls. There are a variety of quality laptops that meet your needs. So, find the ideal one for you with a few clicks.
+  - heading "Different Laptop Types" [level=2]:
+    - strong: Different Laptop Types
+  - list: "Ultrabooks: These are lightweight, thin, and portable. Gaming Laptops: These offer quality performance with powerful GPUs. Business Laptops: These are productivity-focused laptops with numerous security features. 2-in-1 Laptops: These have detachable and convertible designs. Student Laptops: These offer efficient performance for schoolwork. Workstation Laptops: These are ideal for professional use due to their high power."
+  - table:
+    - rowgroup:
+      - row "Laptop Types":
+        - columnheader "Laptop Types"
+    - rowgroup:
+      - row "Ultra thin Laptops":
+        - cell "Ultra thin Laptops":
+          - link "Ultra thin Laptops":
+            - /url: /laptops/thin-and-light-laptop~type/pr?sid=6bo%2Cb5g
+      - row "Gaming Laptops":
+        - cell "Gaming Laptops":
+          - link "Gaming Laptops":
+            - /url: /laptops/gaming-laptop~type/pr?sid=6bo%2Cb5g
+      - row "Business Laptops":
+        - cell "Business Laptops":
+          - link "Business Laptops":
+            - /url: /laptops/business-laptop~type/pr?sid=6bo%2Cb5g
+      - row "2-in-1 Laptops":
+        - cell "2-in-1 Laptops":
+          - link "2-in-1 Laptops":
+            - /url: /laptops/2-in-1-laptop~type/pr?sid=6bo%2Cb5g
+      - row "Student Laptops":
+        - cell "Student Laptops":
+          - link "Student Laptops":
+            - /url: /q/laptop-for-students
+  - heading "Features to Look for When Selecting a Premium Laptop" [level=2]
+  - paragraph: Whether you’re looking at options in laptop stores or online, here are some features to keep in mind.
+  - list:
+    - text: Intel, AMD,
+    - link "Apple":
+      - /url: /laptops/apple~brand/pr?sid=6bo,b5g
+    - text: ", and Snapdragon processors can be ideal. Integrated and dedicated GPUs for improved visuals. Choose"
+    - link "RAM":
+      - /url: /computers/computer-components/rams/pr?sid=6bo,g0i,s5u
+    - text: and storage according to your needs. Take the display’s resolution, refresh rate, and colour accuracy into consideration. Choose models with long battery life. Keep in mind the materials, weight, and durability of the laptops. Ensure the models have
+    - link "ergonomic":
+      - /url: /q/ergonomic-keyboard
+    - link "keyboards":
+      - /url: /q/ergonomic-keyboard
+    - text: and
+    - link "trackpads":
+      - /url: /touchpads/pr?sid=6bo,ai3,p1m
+    - text: . Check if they have USB, HDMI, and Thunderbolt ports. Look for Wi-Fi connectivity.
+  - heading "Choose Quality Laptops Based on Operating Systems" [level=2]
+  - list: "Windows: Versatile operating system with gaming support. macOS: Suitable for creative professionals and Apple users. ChromeOS: Ideal for academic purposes. Linux: Customisable and ideal for developers and tech heads."
+  - heading "Different Laptop Brands and Models" [level=2]:
+    - strong: Different Laptop Brands and Models
+  - table:
+    - rowgroup:
+      - row "Apple MacBook Air, MacBook Pro":
+        - cell "Apple":
+          - link "Apple":
+            - /url: /laptops/apple~brand/pr?sid=6bo,b5g
+        - cell "MacBook Air, MacBook Pro":
+          - link "MacBook Air":
+            - /url: /q/apple-macbook-air
+          - text: ","
+          - link "MacBook Pro":
+            - /url: /q/apple-macbook-air
+      - row "Dell Inspiron, Latitude":
+        - cell "Dell":
+          - link "Dell":
+            - /url: /laptops/dell~brand/pr?sid=6bo,b5g
+        - cell "Inspiron, Latitude":
+          - link "Inspiron":
+            - /url: /q/dell-inspiron
+          - text: ","
+          - link "Latitude":
+            - /url: /q/dell-latitude-laptops
+      - row "HP Pavilion, Chromebook":
+        - cell "HP":
+          - link "HP":
+            - /url: /laptops/hp~brand/pr?sid=6bo,b5g
+        - cell "Pavilion, Chromebook":
+          - link "Pavilion":
+            - /url: /q/hp-pavilion
+          - text: ","
+          - link "Chromebook":
+            - /url: /q/chromebook
+      - row "Lenovo Yoga, IdeaPad":
+        - cell "Lenovo":
+          - link "Lenovo":
+            - /url: /laptops/lenovo~brand/pr?sid=6bo,b5g
+        - cell "Yoga, IdeaPad":
+          - link "Yoga":
+            - /url: /q/lenovo-yoga
+          - text: ","
+          - link "IdeaPad":
+            - /url: /q/lenovo-ideapad
+      - row "ASUS Vivobook, Chromebook":
+        - cell "ASUS":
+          - link "ASUS":
+            - /url: /laptops/asus~brand/pr?sid=6bo,b5g
+        - cell "Vivobook, Chromebook":
+          - link "Vivobook":
+            - /url: /q/asus-vivobook
+          - text: ","
+          - link "Chromebook":
+            - /url: /q/chromebook
+      - row "Acer Aspire":
+        - cell "Acer":
+          - link "Acer":
+            - /url: /laptops/acer~brand/pr?sid=6bo,b5g
+        - cell "Aspire":
+          - link "Aspire":
+            - /url: /q/acer-aspire-3
+      - row "Microsoft Surface series":
+        - cell "Microsoft":
+          - link "Microsoft":
+            - /url: /laptops/microsoft~brand/pr?sid=6bo,b5g
+        - cell "Surface series"
+  - heading "Different Laptops Based on Your Needs" [level=2]:
+    - strong: Different Laptops Based on Your Needs
+  - list:
+    - listitem [level=1]: "For Gaming: Acer Predator, HP Victus"
+    - listitem [level=1]: "For Students: ASUS Vivobook, Dell Inspiron"
+    - listitem [level=1]: "For Business Professionals: Dell Latitude, MSI Modern"
+    - listitem [level=1]: "For Content Creators: Lenovo IdeaPad, Dell Vostro"
+    - listitem [level=1]: "For Basic Usage: Lenovo Chromebook, Acer Aspire 3"
+  - heading "Accessories and Upgrades for Your Premium Laptop" [level=2]:
+    - strong: Accessories and Upgrades for Your Premium Laptop
+  - list:
+    - listitem [level=1]: Consider getting external monitors, docking stations, cooling pads, laptop stands, and external storage like HDDs and SSDs.
+    - listitem [level=1]: Upgrading RAM and SSD as per your needs can improve the performance of your device and help you optimise it.
+  - heading [level=3]
+  - heading "Maintaining Laptops and Troubleshooting" [level=3]:
+    - strong: Maintaining Laptops and Troubleshooting
+  - heading [level=3]
+  - paragraph: To avoid damage to your battery, avoid overcharging and maintain optimal charge levels. Cleaning your premium laptop occasionally can also help extend its life. Regarding issues like slow performance, check for software updates, or consult a professional for advice.
+  - heading "Advancements in Laptops" [level=3]:
+    - strong: Advancements in Laptops
+  - paragraph: With powerful processors and batteries made to last longer, the future of laptops looks to be promising. You can get more flexibility with foldable and dual-screen laptops, which offer great convenience. Technologies like cloud-based computing can help reduce the load on your hardware, while AI can enhance your user experience.
+  - heading "Final Thoughts" [level=3]:
+    - strong: Final Thoughts
+  - paragraph: So, find a suitable model from a good brand of laptops. Check the laptop’s price and features to make an informed decision. Place an order online to get doorstep delivery.
+  - heading "Question and Answers" [level=2]
+  - list:
+    - listitem: "Q.Which laptop is best for gaming? A.These are some of the factors you should look into while buying a gaming laptop: GPU (Graphics Processing Unit)- choose from AMD Radeon and NVIDIA GeForce and the like, the CPU for assuring smooth performance- choose from Intel, AMD and the like, RAM – the amount of RAM is important for smooth gaming. Go for laptops like Acer Predator Helios 300 Core i7 7th Gen, MSI CX Core i7 7th Gen, Lenovo Legion Core i7 7th Gen among others."
+  - text: ABOUT
+  - link "Contact Us":
+    - /url: /helpcentre?otracker=footer_navlinks
+  - link "About Us":
+    - /url: https://corporate.flipkart.net/corporate-home
+  - link "Careers":
+    - /url: https://www.flipkartcareers.com/?otracker=footer_navlinks
+  - link "Flipkart Stories":
+    - /url: http://stories.flipkart.com/?otracker=footer_navlinks
+  - link "Press":
+    - /url: http://stories.flipkart.com/category/top-stories/news/
+  - link "Corporate Information":
+    - /url: /corporate-information
+  - text: GROUP COMPANIES
+  - link "Myntra":
+    - /url: https://www.myntra.com/
+  - link "Cleartrip":
+    - /url: https://www.cleartrip.com/
+  - link "Shopsy":
+    - /url: https://www.shopsy.in/
+  - text: HELP
+  - link "Payments":
+    - /url: /pages/payments
+  - link "Shipping":
+    - /url: /pages/shipping
+  - link "Cancellation & Returns":
+    - /url: /helpcentre?catalog=55c9c6edb000002e002c1701&view=CATALOG
+  - link "FAQ":
+    - /url: /helpcentre?catalog=55c9c8e2b0000023002c1702&view=CATALOG
+  - text: CONSUMER POLICY
+  - link "Cancellation & Returns":
+    - /url: /pages/returnpolicy?otracker=footer_navlinks
+  - link "Terms Of Use":
+    - /url: /pages/terms?otracker=footer_navlinks
+  - link "Security":
+    - /url: /pages/paymentsecurity?otracker=footer_navlinks
+  - link "Privacy":
+    - /url: /pages/privacypolicy?otracker=footer_navlinks
+  - link "Sitemap":
+    - /url: /sitemap?otracker=footer_navlinks
+  - link "Grievance Redressal":
+    - /url: /pages/grievance-redressal-mechanism?otracker=footer_navlinks
+  - link "EPR Compliance":
+    - /url: /pages/ewaste-compliance-tnc?otracker=footer_navlinks
+  - link "FSSAI Food Safety Connect App":
+    - /url: https://fssai.gov.in/cms/food-safety-connect.php
+  - link "Dark Pattern Self-Audit Certification":
+    - /url: https://static-assets-web.flixcart.com/apex-static/pdfs/declaration-fkn-dark-pattern-guidelines-4-1.pdf
+  - text: "Mail Us:"
+  - paragraph: Flipkart Internet Private Limited,
+  - paragraph: Buildings Alyssa, Begonia &
+  - paragraph: Clove Embassy Tech Village,
+  - paragraph: Outer Ring Road, Devarabeesanahalli Village,
+  - paragraph: Bengaluru, 560103,
+  - paragraph: Karnataka, India
+  - text: Social
+  - link:
+    - /url: https://www.facebook.com/flipkart
+    - img
+  - link:
+    - /url: https://www.twitter.com/flipkart
+    - img
+  - link:
+    - /url: https://www.youtube.com/flipkart
+    - img
+  - link:
+    - /url: https://www.instagram.com/flipkart
+    - img
+  - text: "Registered Office Address:"
+  - paragraph: Flipkart Internet Private Limited,
+  - paragraph: Buildings Alyssa, Begonia &
+  - paragraph: Clove Embassy Tech Village,
+  - paragraph: Outer Ring Road, Devarabeesanahalli Village,
+  - paragraph: Bengaluru, 560103,
+  - paragraph: Karnataka, India
+  - paragraph: "CIN : U51109KA2012PTC066107"
+  - paragraph:
+    - text: "Telephone:"
+    - link "044-45614700":
+      - /url: tel:044-45614700
+    - text: /
+    - link "044-67415800":
+      - /url: tel:044-67415800
+  - img
+  - link "Become a Seller":
+    - /url: https://seller.flipkart.com/?utm_source=fkwebsite&utm_medium=websitedirect
+  - img
+  - text: Advertise
+  - img
+  - link "Gift Cards":
+    - /url: /the-gift-card-store?otracker=footer_navlinks
+  - img
+  - link "Help Center":
+    - /url: /helpcentre?otracker=footer_navlinks
+  - text: © 2007-2026 Flipkart.com
+  - img
+```
+
+# Test source
+
+```ts
+  1  | 
+  2  | import { Page, expect } from '@playwright/test';
+  3  | 
+  4  | export class SearchPage {
+  5  | 
+  6  |   
+  7  | 
+  8  |   page: Page;
+  9  | 
+  10 |   constructor(page: Page) {
+  11 |     this.page = page;
+  12 |   }
+  13 | 
+  14 |   // Product locator
+  15 |   getProductLink(productName: string) {
+  16 |     return this.page.locator('a').filter({
+  17 |       hasText: productName
+  18 |     }).first();
+  19 |   }
+  20 | 
+  21 |   // Search product
+  22 |   async searchProduct(productName: string) {
+  23 | 
+  24 |     console.log('Searching for:', productName);
+  25 | 
+  26 |     const searchUrl = new URL('/search', this.page.url());
+  27 |     searchUrl.searchParams.set('q', productName);
+  28 | 
+  29 |     await this.page.goto(searchUrl.toString());
+  30 | 
+  31 |     await expect(this.page).toHaveURL(/search/i);
+  32 | 
+  33 |     console.log('Search results loaded');
+  34 |   }
+  35 | 
+  36 |   // Verify search result
+  37 |   async verifySearchResult(productName: string) {
+  38 | 
+  39 |     const productLink = this.getProductLink(productName);
+  40 | 
+  41 |     await expect(productLink).toBeVisible({
+  42 |       timeout: 20000
+  43 |     });
+  44 | 
+  45 |     console.log(productName, 'search result is visible');
+  46 |   }
+  47 | 
+  48 |   // Select product
+  49 |   async selectProduct(productName: string) {
+  50 | 
+  51 |     const productLink = this.getProductLink(productName);
+  52 | 
+  53 |     await expect(productLink).toBeVisible({
+  54 |       timeout: 20000
+  55 |     });
+  56 | 
+  57 |     const productUrl = await productLink.getAttribute('href');
+  58 | 
+  59 |     if (!productUrl) {
+  60 |       throw new Error(`No product URL found for "${productName}"`);
+  61 |     }
+  62 | 
+  63 |     await this.page.goto(new URL(productUrl, this.page.url()).toString());
+  64 | 
+> 65 |     await expect(this.page).toHaveURL(/\/p\//);
+     |                             ^ Error: expect(page).toHaveURL(expected) failed
+  66 | 
+  67 |     console.log('Product opened successfully');
+  68 |   }
+  69 | 
+  70 |   // Check product availability
+  71 |   async isProductAvailable(productName: string) {
+  72 | 
+  73 |     const productLink = this.getProductLink(productName);
+  74 | 
+  75 |     if (await productLink.isVisible().catch(() => false)) {
+  76 | 
+  77 |       console.log(productName, 'product is available');
+  78 | 
+  79 |       return true;
+  80 |     }
+  81 | 
+  82 |     console.log(productName, 'product is not available');
+  83 | 
+  84 |     return false;
+  85 |   }
+  86 | }
+  87 | 
+```
