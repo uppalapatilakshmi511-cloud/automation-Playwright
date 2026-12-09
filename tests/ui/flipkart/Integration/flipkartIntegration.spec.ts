@@ -30,9 +30,27 @@ test('Scenario 7 - Verify processor search', { tag: ["@regression"] }, async ({ 
 });
 
 // Scenario 8: Verify sorting option
+<<<<<<< HEAD
 test('Scenario 8 - Verify sorting option', { tag: ["@regression"] }, async ({ page, loginPage, searchProductPage }) => {
   await loginPage.openHomePage();
   await searchProductPage.searchProduct('Laptop');
+=======
+test('Scenario 8 - Verify sorting option', { tag: ["@regression"] }, async ({ page }) => {
+  await page.goto('https://www.flipkart.com/');
+
+  const searchBox = page.getByRole('textbox', {
+    name: 'Search for Products, Brands'
+  });
+
+  await expect(searchBox).toBeVisible();
+
+  await searchBox.fill('Lenovo Laptop');
+  await searchBox.press('Enter');
+
+  await expect(page).toHaveURL(/search/, {
+    timeout: 20000
+  });
+>>>>>>> ef3f6a41fccbefc33f9e11843d35c94dcade464f
 
   const sortOption = page.getByText(
     /Price.*Low to High/i
@@ -63,5 +81,20 @@ test('Scenario 10 - Verify cart option', { tag: ["@regression"] }, async ({ page
   });
 
   await expect(cart).toBeVisible();
+  // Scenario 10: Verify cart option
+test('Scenario 11 - Verify cart option 2', { tag: ["@regression"] }, async ({ page }) => {
+  await page.goto('https://www.flipkart.com/');
+
+  const cart = page.getByText('Cart', {
+    exact: true
+  }).first();
+
+  await expect(cart).toBeVisible();
 });
+<<<<<<< HEAD
   
+=======
+}
+);
+
+>>>>>>> ef3f6a41fccbefc33f9e11843d35c94dcade464f
