@@ -140,6 +140,10 @@ test('Flipkart Fashion and Add to Cart', { tag: ["@regression"] }, async ({ page
   // 18. Verify Cart page
   await expect(page1).toHaveURL(/viewcart/i);
   await expect(page1.locator('body')).toBeVisible();
+  
+  // 18. Verify Cart page
+  await expect(page).toHaveURL(/viewcart/i);
+  await expect(page1.locator('body')).toBeVisible();
 
   // 19. Verify the product in the cart
   const productInCart = page1.getByText(
