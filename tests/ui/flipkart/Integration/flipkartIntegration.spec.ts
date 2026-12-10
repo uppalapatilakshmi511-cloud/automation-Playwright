@@ -73,16 +73,7 @@ test('Scenario 9 - Verify product filters', { tag: ["@regression"] }, async ({ p
 });
 
 // Scenario 10: Verify cart option
-test('Scenario 10 - Verify cart option', { tag: ["@regression"] }, async ({ page, loginPage }) => {
-  await loginPage.openHomePage();
-
-  const cart = page.getByText('Cart', {
-    exact: true
-  });
-
-  await expect(cart).toBeVisible();
-  // Scenario 10: Verify cart option
-test('Scenario 11 - Verify cart option 2', { tag: ["@regression"] }, async ({ page }) => {
+test('Scenario 10 - Verify cart option', { tag: ["@regression"] }, async ({ page }) => {
   await page.goto('https://www.flipkart.com/');
 
   const cart = page.getByText('Cart', {
@@ -91,10 +82,3 @@ test('Scenario 11 - Verify cart option 2', { tag: ["@regression"] }, async ({ pa
 
   await expect(cart).toBeVisible();
 });
-<<<<<<< HEAD
-  
-=======
-}
-);
-
->>>>>>> ef3f6a41fccbefc33f9e11843d35c94dcade464f
