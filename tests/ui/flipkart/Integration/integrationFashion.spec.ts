@@ -156,7 +156,9 @@ test('Flipkart Fashion and Add to Cart', { tag: ["@regression"] }, async ({ page
   });
 
   console.log('Product successfully verified in the cart.');
-  console.log('Flipkart Fashion and Add to Cart test completed successfully.');
+  // 20. Close the pages
+  await page1.close();
+  await page.close();
 });
 
 
